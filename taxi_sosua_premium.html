@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Studio Mogli" />
+  <meta name="theme-color" content="#06232D" />
+
+  <title>Taxi Sosua Premium | Private Airport, Cruise Port & North Coast Transfers</title>
+  <meta name="description" content="4.7-star private airport transfers from POP, STI, AZS, SDQ, LRM & PUJ, Amber Cove & Taíno Bay cruise pickups, and guided North Coast tours in Sosúa & Cabarete. Led by Felix Antonio Henríquez Cruz, Licensed Driver #A 74." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Taxi Sosua Premium | Airport, Cruise Port & North Coast Transfers" />
+  <meta property="og:description" content="Fixed per-vehicle transfers from $30 cruise ports & $36 POP airport. 4.7 ★ (45 Google Reviews) · Open 24/7 · Direct WhatsApp dispatch with Felix." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_DO" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            marine: {
+              DEFAULT: '#06232D',
+              mid: '#0B3442',
+              soft: '#104456'
+            },
+            seashell: '#FAF7F2',
+            hairline: '#E7E1D8',
+            coral: {
+              DEFAULT: '#E55934',
+              dark: '#CC4825',
+              tint: '#FDF0EC'
+            },
+            brass: {
+              DEFAULT: '#C89B3C',
+              dark: '#9A7424',
+              tint: '#FBF5E6'
+            },
+            wa: {
+              DEFAULT: '#16A34A',
+              hover: '#15803D'
+            }
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 12px 32px -14px rgba(6, 35, 45, 0.10)',
+            desk: '0 26px 64px -18px rgba(6, 35, 45, 0.36)',
+            sheet: '0 30px 75px -16px rgba(6, 35, 45, 0.45)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    img,
+    .media-shield {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hero-fallback-bg {
+      background: radial-gradient(circle at 75% 22%, rgba(229, 89, 52, 0.24), transparent 45%),
+                  linear-gradient(135deg, #06232D 0%, #0C3C4C 52%, #06232D 100%);
+    }
+
+    .img-fallback-bg {
+      background: linear-gradient(135deg, #06232D 0%, #104456 58%, #0B3442 100%);
+    }
+
+    .hero-scrim {
+      background: linear-gradient(180deg, rgba(6, 35, 45, 0.80) 0%, rgba(6, 35, 45, 0.72) 45%, rgba(6, 35, 45, 0.94) 100%);
+    }
+
+    .card-scrim {
+      background: linear-gradient(180deg, rgba(6, 35, 45, 0.05) 0%, rgba(6, 35, 45, 0.28) 48%, rgba(6, 35, 45, 0.90) 100%);
+    }
+
+    #sm-portal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(6, 35, 45, 0.68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    #sm-portal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sm-portal-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      transform: translateY(105%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.22s ease;
+      will-change: transform, opacity;
+    }
+
+    .sm-portal-sheet.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 768px) {
+      .sm-portal-sheet {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: calc(100% - 2rem);
+        max-width: 490px;
+        max-height: 88vh;
+        border-radius: 1.25rem;
+        padding-bottom: 1.5rem;
+        transform: translate(-50%, -46%) scale(0.96);
+      }
+
+      .sm-portal-sheet.is-open {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .picker-trigger[aria-expanded="true"] {
+      border-color: #E55934;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(229, 89, 52, 0.18);
+    }
+
+    .picker-trigger[aria-expanded="true"] .picker-chevron {
+      transform: rotate(180deg);
+    }
+
+    .sticky-safe {
+      padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .live-dot {
+      animation: pulseDot 2s infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-seashell text-marine font-sans antialiased selection:bg-coral/20 selection:text-marine overflow-x-hidden">
+
+  <header class="sticky top-0 z-40 bg-marine/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] sm:h-[76px] flex items-center justify-between gap-3">
+      <a href="#top" class="flex flex-col leading-none min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg">
+        <span class="font-display text-white text-[15px] sm:text-[18px] font-extrabold tracking-tight uppercase whitespace-nowrap group-hover:text-coral transition-colors">TAXI SOSUA PREMIUM</span>
+        <span class="inline-flex items-center gap-1.5 mt-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-coral live-dot"></span>
+          <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-brass uppercase whitespace-nowrap">F.A.H. · 24/7</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-white/80" aria-label="Primary Navigation">
+        <a href="#cruise-express" data-i18n="nav_cruise" class="hover:text-coral transition-colors">Cruise Ports</a>
+        <a href="#airport-rates" data-i18n="nav_rates" class="hover:text-coral transition-colors">Airport Rates</a>
+        <a href="#fleet" data-i18n="nav_fleet" class="hover:text-coral transition-colors">Fleet</a>
+        <a href="#tours" data-i18n="nav_tours" class="hover:text-coral transition-colors">North Coast Tours</a>
+        <a href="#felix" data-i18n="nav_reviews" class="hover:text-coral transition-colors">Meet Felix (4.7★)</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="inline-flex items-center bg-white/10 border border-white/15 rounded-full p-[3px]" role="group" aria-label="Language Switcher">
+          <button type="button" id="lang-btn-en" onclick="SosuaApp.setLanguage('en', true)" aria-pressed="true" class="px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-colors bg-coral text-white">EN</button>
+          <button type="button" id="lang-btn-es" onclick="SosuaApp.setLanguage('es', true)" aria-pressed="false" class="px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-colors text-white/80 hover:text-white">ES</button>
+        </div>
+
+        <a href="https://wa.me/18297256386" data-wa-quick="general" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Felix" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.97] text-white text-xs sm:text-[13px] font-bold px-3 sm:px-4 py-2.5 rounded-full shadow-lg shadow-wa/25 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="nav_whatsapp">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="relative z-10 hero-fallback-bg pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 overflow-hidden">
+    <div class="media-shield absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <img src="image-17.jpg" alt="" draggable="false" onerror="this.style.display='none'" class="w-full h-full object-cover object-center opacity-75" />
+      <div class="hero-scrim absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-6">
+        <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8eb1e385e510a387:0x2681ebeae9e60e83" target="_blank" rel="noopener noreferrer" class="inline-flex flex-wrap items-center gap-2 bg-white/10 hover:bg-white/15 border border-brass/50 hover:border-brass backdrop-blur-md rounded-full px-3.5 py-2 mb-5 transition">
+          <span class="text-brass text-xs sm:text-sm font-bold tracking-tight">4.7 ★</span>
+          <span class="text-white text-[11px] sm:text-xs font-semibold tracking-wide" data-i18n="hero_badge">(45 Google Reviews) · Open 24/7 · License #A 74 ↗</span>
+        </a>
+
+        <h1 class="font-display text-white text-[34px] sm:text-[46px] lg:text-[54px] font-extrabold leading-[1.08] tracking-tight mb-4" data-i18n="hero_title">
+          Private Airport, Cruise Port &amp; North Coast Transfers.
+        </h1>
+
+        <p class="text-white/85 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mb-6" data-i18n="hero_subtitle">
+          Direct fixed-rate rides across Sosúa, Cabarete, Puerto Plata, Amber Cove &amp; Taíno Bay. Travel in Chevrolet Suburbans and executive vans with <strong class="text-white font-semibold">Felix Antonio Henríquez Cruz</strong>—zero agency markup.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-lg mb-2">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-3">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-brass" data-i18n="hero_stat1_k">Cruise Ports</p>
+            <p class="font-display text-white text-lg sm:text-xl font-bold tabular-nums mt-0.5" data-i18n="hero_stat1_v">From $30</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-3">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-brass" data-i18n="hero_stat2_k">POP Airport</p>
+            <p class="font-display text-white text-lg sm:text-xl font-bold tabular-nums mt-0.5" data-i18n="hero_stat2_v">From $36</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-3">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-brass" data-i18n="hero_stat3_k">Guided Tours</p>
+            <p class="font-display text-white text-lg sm:text-xl font-bold tabular-nums mt-0.5" data-i18n="hero_stat3_v">From $45</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-white rounded-[24px] p-5 sm:p-6 border border-hairline shadow-desk">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-coral" data-i18n="desk_eyebrow">Instant Direct Booking</p>
+              <h2 class="font-display text-[20px] sm:text-[22px] font-bold text-marine leading-tight mt-0.5" data-i18n="desk_title">Configure Your Ride</h2>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-marine bg-seashell border border-hairline px-2.5 py-1.5 rounded-full shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-wa live-dot"></span>
+              <span data-i18n="desk_live">24/7 Dispatch</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 bg-seashell border border-hairline rounded-2xl p-1.5 mb-4" role="tablist" aria-label="Service Mode">
+            <button type="button" id="tab-airport" role="tab" aria-selected="true" onclick="SosuaApp.setMode('airport')" class="py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all bg-coral text-white shadow-sm" data-i18n="mode_airport">Airport</button>
+            <button type="button" id="tab-cruise" role="tab" aria-selected="false" onclick="SosuaApp.setMode('cruise')" class="py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all text-marine/75 hover:text-marine" data-i18n="mode_cruise">Cruise Port</button>
+            <button type="button" id="tab-tours" role="tab" aria-selected="false" onclick="SosuaApp.setMode('tours')" class="py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all text-marine/75 hover:text-marine" data-i18n="mode_tours">Tours</button>
+          </div>
+
+          <div id="cruise-guarantee-pill" class="hidden mb-4 bg-brass-tint border border-brass/50 rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-coral text-white inline-flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-marine leading-tight" data-i18n="cruise_seal_title">On-Time Return to Ship Guaranteed</p>
+              <p class="text-[11px] text-marine/70 leading-tight mt-0.5" data-i18n="cruise_seal_sub">Amber Cove (10 min) &amp; Taíno Bay (5 min) ship-time tracked</p>
+            </div>
+          </div>
+
+          <form id="booking-desk-form" class="space-y-3.5">
+            <div>
+              <span id="lbl-route" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-marine/65 mb-1.5" data-i18n="field_route_label">Select Route or Service</span>
+              <button type="button" id="trigger-route" aria-haspopup="dialog" aria-expanded="false" aria-controls="sm-route-sheet" onclick="SosuaApp.openSheet('route')" class="picker-trigger w-full flex items-center justify-between gap-2.5 bg-seashell hover:bg-white border border-hairline hover:border-coral rounded-2xl px-3.5 py-3 text-left transition">
+                <span class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span id="disp-route-code" class="bg-marine text-brass text-[10px] font-bold tracking-wider px-2 py-1 rounded-lg shrink-0">POP</span>
+                  <span class="min-w-0 flex-1">
+                    <span id="disp-route-name" class="block text-sm font-bold text-marine truncate">Puerto Plata (POP) &amp; Hotels</span>
+                    <span id="disp-route-meta" class="block text-[11px] text-marine/60 truncate tabular-nums">15–40 min · From $36 USD</span>
+                  </span>
+                </span>
+                <svg class="picker-chevron w-4 h-4 text-coral shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <span id="lbl-pax" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-marine/65 mb-1.5" data-i18n="field_pax_label">Passengers</span>
+                <button type="button" id="trigger-pax" aria-haspopup="dialog" aria-expanded="false" aria-controls="sm-pax-sheet" onclick="SosuaApp.openSheet('pax')" class="picker-trigger w-full flex items-center justify-between gap-2 bg-seashell hover:bg-white border border-hairline hover:border-coral rounded-2xl px-3.5 py-3 text-left transition">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <svg class="w-4 h-4 text-coral shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+                    </svg>
+                    <span id="disp-pax-text" class="text-sm font-semibold text-marine truncate">1–3 Passengers</span>
+                  </span>
+                  <svg class="picker-chevron w-4 h-4 text-marine/50 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div>
+                <span id="lbl-date" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-marine/65 mb-1.5" data-i18n="field_date_label">Date (Optional)</span>
+                <button type="button" id="trigger-date" aria-haspopup="dialog" aria-expanded="false" aria-controls="sm-date-sheet" onclick="SosuaApp.openSheet('date')" class="picker-trigger w-full flex items-center justify-between gap-2 bg-seashell hover:bg-white border border-hairline hover:border-coral rounded-2xl px-3.5 py-3 text-left transition">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <svg class="w-4 h-4 text-coral shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                    </svg>
+                    <span id="disp-date-text" class="text-sm font-semibold text-marine/65 truncate">Select Date</span>
+                  </span>
+                  <svg class="picker-chevron w-4 h-4 text-marine/50 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="context-input" id="lbl-context" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-marine/65 mb-1.5">Flight Number (Optional)</label>
+              <input id="context-input" type="text" autocomplete="off" placeholder="e.g. AA 1420 / JB 809" class="w-full bg-seashell focus:bg-white border border-hairline focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none rounded-2xl px-3.5 py-3 text-sm font-medium text-marine placeholder:text-marine/40 transition" />
+            </div>
+
+            <div class="bg-seashell border border-hairline rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <span id="live-fare-label" class="text-xs font-bold text-marine tabular-nums">Starting Reference: From $36 USD · Fixed Per Vehicle</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brass-dark bg-brass-tint px-2 py-1 rounded-lg shrink-0" data-i18n="fare_badge_private">Private</span>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-[15px] font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-wa/30 transition">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+              </svg>
+              <span data-i18n="desk_cta">Reserve Direct with Felix on WhatsApp</span>
+            </button>
+
+            <p class="text-center text-[11px] text-marine/60" data-i18n="desk_foot_note">Pay by Card, PayPal, or Cash (USD / DOP) · Instant confirmation</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border-b border-hairline py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4">
+        <div class="flex items-start gap-3 bg-seashell border border-hairline rounded-2xl p-3.5">
+          <span class="w-9 h-9 rounded-xl bg-marine text-brass flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs sm:text-[13px] font-bold text-marine leading-snug" data-i18n="guar_1_t">Flight &amp; Ship Tracking</p>
+            <p class="text-[11px] text-marine/65 mt-0.5 leading-snug" data-i18n="guar_1_d">Real-time arrival monitoring</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-seashell border border-hairline rounded-2xl p-3.5">
+          <span class="w-9 h-9 rounded-xl bg-coral-tint text-coral flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs sm:text-[13px] font-bold text-marine leading-snug" data-i18n="guar_2_t">Free Delay Waiting</p>
+            <p class="text-[11px] text-marine/65 mt-0.5 leading-snug" data-i18n="guar_2_d">Zero extra wait charges</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-seashell border border-hairline rounded-2xl p-3.5">
+          <span class="w-9 h-9 rounded-xl bg-brass-tint text-brass-dark flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs sm:text-[13px] font-bold text-marine leading-snug" data-i18n="guar_3_t">Child Seats &amp; Insured</p>
+            <p class="text-[11px] text-marine/65 mt-0.5 leading-snug" data-i18n="guar_3_d">Full commercial coverage</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-seashell border border-hairline rounded-2xl p-3.5">
+          <span class="w-9 h-9 rounded-xl bg-marine text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs sm:text-[13px] font-bold text-marine leading-snug" data-i18n="guar_4_t">Fixed Per-Vehicle Rates</p>
+            <p class="text-[11px] text-marine/65 mt-0.5 leading-snug" data-i18n="guar_4_d">No hidden surcharges</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-hairline">
+        <span class="text-xs font-bold uppercase tracking-[0.14em] text-marine/60" data-i18n="pay_label">Accepted Payments:</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-marine bg-seashell border border-hairline px-3 py-1.5 rounded-full" data-i18n="pay_card">Credit &amp; Debit Cards</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-marine bg-seashell border border-hairline px-3 py-1.5 rounded-full">PayPal</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-marine bg-seashell border border-hairline px-3 py-1.5 rounded-full" data-i18n="pay_cash">Cash (USD &amp; DOP)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cruise-express" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-marine text-white rounded-[28px] p-6 sm:p-8 lg:p-10 shadow-card border border-white/10 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-coral/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 bg-coral text-white text-[11px] font-bold uppercase tracking-[0.16em] px-3.5 py-1.5 rounded-full" data-i18n="cruise_eyebrow">Cruise Port Express</span>
+            <h2 class="font-display text-[28px] sm:text-[36px] font-extrabold leading-tight mt-3" data-i18n="cruise_title">Amber Cove &amp; Taíno Bay Private Pickups</h2>
+            <p class="text-sm sm:text-[15px] text-white/80 mt-2 leading-relaxed" data-i18n="cruise_desc">
+              Skip crowded ship buses and port queues. Step straight into a private air-conditioned SUV or van for custom beach days, city highlights, or direct transfers—timed strictly to your ship's all-aboard schedule.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2.5 bg-white/10 border border-brass/50 rounded-2xl px-4 py-3 self-start lg:self-auto shrink-0">
+            <svg class="w-5 h-5 text-brass shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+            <span class="text-xs sm:text-[13px] font-bold text-white" data-i18n="cruise_guarantee">Guaranteed On-Time Return to Ship</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <article class="bg-white text-marine rounded-[22px] p-5 sm:p-6 border border-hairline flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-coral bg-coral-tint px-3 py-1 rounded-full" data-i18n="port_ac_time">10 min to Puerto Plata</span>
+                <span class="font-display text-xl sm:text-2xl font-extrabold text-marine tabular-nums" data-i18n="port_ac_price">From $30</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-marine">Amber Cove Cruise Port</h3>
+              <p class="text-sm text-marine/70 mt-1.5 leading-relaxed" data-i18n="port_ac_desc">
+                Private pickup at the Amber Cove main gate for express shore excursions, Sosúa beach drops, 27 Waterfalls, or custom multi-stop island rides.
+              </p>
+            </div>
+            <a href="https://wa.me/18297256386" data-wa-quick="cruise_amber" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-sm font-bold py-3.5 px-4 rounded-2xl transition">
+              <span data-i18n="port_cta">Reserve Port Pickup on WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="bg-white text-marine rounded-[22px] p-5 sm:p-6 border border-hairline flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-coral bg-coral-tint px-3 py-1 rounded-full" data-i18n="port_tb_time">5 min to Downtown</span>
+                <span class="font-display text-xl sm:text-2xl font-extrabold text-marine tabular-nums" data-i18n="port_tb_price">From $30</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-marine">Taíno Bay Cruise Port</h3>
+              <p class="text-sm text-marine/70 mt-1.5 leading-relaxed" data-i18n="port_tb_desc">
+                Fast private dispatch right outside Taíno Bay for Pink Street, Butterfly Street, Cable Car tours, Sosúa &amp; Cabarete beaches, or airport transfers.
+              </p>
+            </div>
+            <a href="https://wa.me/18297256386" data-wa-quick="cruise_taino" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-sm font-bold py-3.5 px-4 rounded-2xl transition">
+              <span data-i18n="port_cta">Reserve Port Pickup on WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="airport-rates" class="py-10 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral" data-i18n="rates_eyebrow">6-Zone Fixed Airport Matrix</p>
+          <h2 class="font-display text-[30px] sm:text-[38px] font-extrabold text-marine leading-tight mt-1.5" data-i18n="rates_title">Transparent Per-Vehicle Airport Rates</h2>
+          <p class="text-sm sm:text-[15px] text-marine/70 mt-2 leading-relaxed" data-i18n="rates_desc">
+            Door-to-door private transfers connecting Sosúa, Cabarete &amp; Puerto Plata with every major Dominican airport. Tap any zone to confirm directly on WhatsApp.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-2 bg-white border border-hairline text-xs font-bold text-marine px-4 py-2.5 rounded-full self-start md:self-auto shrink-0" data-i18n="rates_pill">Fixed Per Vehicle · Not Per Person</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <article class="bg-white border border-hairline hover:border-coral rounded-[22px] p-5 shadow-card flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-marine text-brass font-display text-xs font-extrabold tracking-widest px-3 py-1 rounded-full">POP</span>
+              <span class="text-xs font-semibold text-marine/65 bg-seashell border border-hairline px-2.5 py-1 rounded-full tabular-nums" data-i18n="z_pop_time">15–40 min</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-marine leading-snug" data-i18n="z_pop_name">Puerto Plata Airport (POP) &amp; Hotels</h3>
+            <p class="text-xs text-marine/65 mt-1" data-i18n="z_pop_sub">Sosúa, Cabarete, Playa Dorada &amp; Cofresí</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-hairline flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-marine/55" data-i18n="from_label">Starting Fare</span>
+              <span class="font-display text-2xl font-extrabold text-marine tabular-nums">$36 <span class="text-xs font-semibold text-marine/60">USD</span></span>
+            </div>
+            <a href="https://wa.me/18297256386" data-wa-quick="zone_pop" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition" data-i18n="zone_cta">Book →</a>
+          </div>
+        </article>
+
+        <article class="bg-white border border-hairline hover:border-coral rounded-[22px] p-5 shadow-card flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-marine text-brass font-display text-xs font-extrabold tracking-widest px-3 py-1 rounded-full">AZS</span>
+              <span class="text-xs font-semibold text-marine/65 bg-seashell border border-hairline px-2.5 py-1 rounded-full tabular-nums">2h 30m</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-marine leading-snug" data-i18n="z_azs_name">Samaná / Las Terrenas / El Catey</h3>
+            <p class="text-xs text-marine/65 mt-1" data-i18n="z_azs_sub">Scenic North Coast peninsula transfer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-hairline flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-marine/55" data-i18n="from_label">Starting Fare</span>
+              <span class="font-display text-2xl font-extrabold text-marine tabular-nums">$70 <span class="text-xs font-semibold text-marine/60">USD</span></span>
+            </div>
+            <a href="https://wa.me/18297256386" data-wa-quick="zone_azs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition" data-i18n="zone_cta">Book →</a>
+          </div>
+        </article>
+
+        <article class="bg-white border border-hairline hover:border-coral rounded-[22px] p-5 shadow-card flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-marine text-brass font-display text-xs font-extrabold tracking-widest px-3 py-1 rounded-full">STI</span>
+              <span class="text-xs font-semibold text-marine/65 bg-seashell border border-hairline px-2.5 py-1 rounded-full tabular-nums">1h 10m</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-marine leading-snug" data-i18n="z_sti_name">Santiago Airport (STI) &amp; Hotels</h3>
+            <p class="text-xs text-marine/65 mt-1" data-i18n="z_sti_sub">Cibao International direct private transfer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-hairline flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-marine/55" data-i18n="from_label">Starting Fare</span>
+              <span class="font-display text-2xl font-extrabold text-marine tabular-nums">$84 <span class="text-xs font-semibold text-marine/60">USD</span></span>
+            </div>
+            <a href="https://wa.me/18297256386" data-wa-quick="zone_sti" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition" data-i18n="zone_cta">Book →</a>
+          </div>
+        </article>
+
+        <article class="bg-white border border-hairline hover:border-coral rounded-[22px] p-5 shadow-card flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-marine text-brass font-display text-xs font-extrabold tracking-widest px-3 py-1 rounded-full">SDQ</span>
+              <span class="text-xs font-semibold text-marine/65 bg-seashell border border-hairline px-2.5 py-1 rounded-full tabular-nums">3h 30m</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-marine leading-snug" data-i18n="z_sdq_name">Santo Domingo Airport (SDQ)</h3>
+            <p class="text-xs text-marine/65 mt-1" data-i18n="z_sdq_sub">Las Américas &amp; capital city transfers</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-hairline flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-marine/55" data-i18n="from_label">Starting Fare</span>
+              <span class="font-display text-2xl font-extrabold text-marine tabular-nums">$180 <span class="text-xs font-semibold text-marine/60">USD</span></span>
+            </div>
+            <a href="https://wa.me/18297256386" data-wa-quick="zone_sdq" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition" data-i18n="zone_cta">Book →</a>
+          </div>
+        </article>
+
+        <article class="bg-white border border-hairline hover:border-coral rounded-[22px] p-5 shadow-card flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-marine text-brass font-display text-xs font-extrabold tracking-widest px-3 py-1 rounded-full">LRM</span>
+              <span class="text-xs font-semibold text-marine/65 bg-seashell border border-hairline px-2.5 py-1 rounded-full tabular-nums">4h 30m</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-marine leading-snug" data-i18n="z_lrm_name">La Romana / Bayahibe</h3>
+            <p class="text-xs text-marine/65 mt-1" data-i18n="z_lrm_sub">Casa de Campo, cruise port &amp; resorts</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-hairline flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-marine/55" data-i18n="from_label">Starting Fare</span>
+              <span class="font-display text-2xl font-extrabold text-marine tabular-nums">$260 <span class="text-xs font-semibold text-marine/60">USD</span></span>
+            </div>
+            <a href="https://wa.me/18297256386" data-wa-quick="zone_lrm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition" data-i18n="zone_cta">Book →</a>
+          </div>
+        </article>
+
+        <article class="bg-white border border-hairline hover:border-coral rounded-[22px] p-5 shadow-card flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-marine text-brass font-display text-xs font-extrabold tracking-widest px-3 py-1 rounded-full">PUJ</span>
+              <span class="text-xs font-semibold text-marine/65 bg-seashell border border-hairline px-2.5 py-1 rounded-full tabular-nums">4h 30m</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-marine leading-snug" data-i18n="z_puj_name">Punta Cana / Bávaro / Cap Cana</h3>
+            <p class="text-xs text-marine/65 mt-1" data-i18n="z_puj_sub">Long-haul private highway comfort</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-dashed border-hairline flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-marine/55" data-i18n="from_label">Starting Fare</span>
+              <span class="font-display text-2xl font-extrabold text-marine tabular-nums">$269 <span class="text-xs font-semibold text-marine/60">USD</span></span>
+            </div>
+            <a href="https://wa.me/18297256386" data-wa-quick="zone_puj" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition" data-i18n="zone_cta">Book →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fleet" class="py-14 sm:py-20 bg-white border-y border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-9">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral" data-i18n="fleet_eyebrow">Real Private Fleet</p>
+        <h2 class="font-display text-[30px] sm:text-[38px] font-extrabold text-marine leading-tight mt-1.5" data-i18n="fleet_title">Executive Suburbans, Vans &amp; 14-Pax Minibuses</h2>
+        <p class="text-sm sm:text-[15px] text-marine/70 mt-2 leading-relaxed" data-i18n="fleet_desc">
+          Multi-vehicle availability for solo travelers, families, weddings, cruise groups, and Cabarete sports gear—every vehicle kept spotless with cold A/C and commercial insurance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
+        <div class="lg:col-span-7 relative rounded-[24px] overflow-hidden img-fallback-bg border border-hairline aspect-[16/10] sm:aspect-[16/9] media-shield group">
+          <img src="image-15.jpg" alt="Taxi Sosua Premium Chevrolet Suburban Convoy" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" />
+          <div class="card-scrim absolute inset-0"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+            <span class="inline-block bg-coral text-white text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full mb-2" data-i18n="fleet_hero1_tag">Multi-Vehicle Convoy</span>
+            <h3 class="font-display text-white text-xl sm:text-2xl font-bold leading-tight" data-i18n="fleet_hero1_title">Dedicated Executive SUV Fleet Ready 24/7</h3>
+            <p class="text-white/80 text-xs sm:text-sm mt-1" data-i18n="fleet_hero1_sub">Multiple black Chevrolet Suburbans available for weddings, VIP delegations &amp; simultaneous arrivals.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative rounded-[24px] overflow-hidden img-fallback-bg border border-hairline aspect-[4/3] lg:aspect-auto media-shield group">
+          <img src="image-23.jpg" alt="Premium Transport Chevrolet Suburban" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" />
+          <div class="card-scrim absolute inset-0"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+            <span class="inline-block bg-brass text-marine text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full mb-2" data-i18n="fleet_hero2_tag">Flagship VIP</span>
+            <h3 class="font-display text-white text-xl sm:text-2xl font-bold leading-tight" data-i18n="fleet_hero2_title">Premium Resort Portico Service</h3>
+            <p class="text-white/80 text-xs sm:text-sm mt-1" data-i18n="fleet_hero2_sub">Direct hotel, villa, and gated community pickups across Sosúa &amp; Cabarete.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="bg-seashell border border-hairline rounded-[22px] overflow-hidden flex flex-col justify-between shadow-card group">
+          <div>
+            <div class="relative aspect-[4/3] img-fallback-bg overflow-hidden media-shield">
+              <img src="image-3.jpg" alt="Chevrolet Suburban LTZ Beige Leather Cabin" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
+              <span class="absolute top-3 left-3 bg-marine/90 text-brass text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-i18n="f1_cap">1–6 Passengers</span>
+            </div>
+            <div class="p-4 pb-0">
+              <h3 class="font-display text-lg font-bold text-marine" data-i18n="f1_title">Chevrolet Suburban LTZ</h3>
+              <p class="text-xs text-marine/70 mt-1.5 leading-relaxed" data-i18n="f1_desc">Plush beige leather interior, dark privacy tint, dual-zone cold A/C &amp; executive ride comfort.</p>
+            </div>
+          </div>
+          <div class="p-4">
+            <a href="https://wa.me/18297256386" data-wa-quick="fleet_suburban" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold py-3 px-3 rounded-xl transition" data-i18n="fleet_cta">Reserve on WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="bg-seashell border border-hairline rounded-[22px] overflow-hidden flex flex-col justify-between shadow-card group">
+          <div>
+            <div class="relative aspect-[4/3] img-fallback-bg overflow-hidden media-shield">
+              <img src="image-14.jpg" alt="Resort & Executive Vans Toyota Sienna and Hyundai H1" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
+              <span class="absolute top-3 left-3 bg-marine/90 text-brass text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-i18n="f2_cap">1–8 Passengers</span>
+            </div>
+            <div class="p-4 pb-0">
+              <h3 class="font-display text-lg font-bold text-marine" data-i18n="f2_title">Toyota Sienna &amp; Hyundai H1</h3>
+              <p class="text-xs text-marine/70 mt-1.5 leading-relaxed" data-i18n="f2_desc">Spacious executive vans built for families, resort transfers, and smooth long-distance highway trips.</p>
+            </div>
+          </div>
+          <div class="p-4">
+            <a href="https://wa.me/18297256386" data-wa-quick="fleet_vans" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold py-3 px-3 rounded-xl transition" data-i18n="fleet_cta">Reserve on WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="bg-seashell border border-hairline rounded-[22px] overflow-hidden flex flex-col justify-between shadow-card group">
+          <div>
+            <div class="relative aspect-[4/3] img-fallback-bg overflow-hidden media-shield">
+              <img src="image-2.jpg" alt="Branded 14-Pax Group Minibus Taxi Sosua Premium" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
+              <span class="absolute top-3 left-3 bg-marine/90 text-brass text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-i18n="f3_cap">Up to 14 Pax</span>
+            </div>
+            <div class="p-4 pb-0">
+              <h3 class="font-display text-lg font-bold text-marine" data-i18n="f3_title">Branded Group Minibus</h3>
+              <p class="text-xs text-marine/70 mt-1.5 leading-relaxed" data-i18n="f3_desc">High-roof Taxi Sosua Premium shuttle for cruise ship groups, weddings, and private North Coast tours.</p>
+            </div>
+          </div>
+          <div class="p-4">
+            <a href="https://wa.me/18297256386" data-wa-quick="fleet_minibus" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold py-3 px-3 rounded-xl transition" data-i18n="fleet_cta">Reserve on WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="bg-seashell border border-hairline rounded-[22px] overflow-hidden flex flex-col justify-between shadow-card group">
+          <div>
+            <div class="relative aspect-[4/3] img-fallback-bg overflow-hidden media-shield">
+              <img src="image-9.jpg" alt="Extra Luggage, Bikes & Cabarete Sports Gear Space" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
+              <span class="absolute top-3 left-3 bg-coral text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-i18n="f4_cap">Gear Ready</span>
+            </div>
+            <div class="p-4 pb-0">
+              <h3 class="font-display text-lg font-bold text-marine" data-i18n="f4_title">Luggage, Golf &amp; Cabarete Gear</h3>
+              <p class="text-xs text-marine/70 mt-1.5 leading-relaxed" data-i18n="f4_desc">Extra cargo capacity for surfboards, kite gear, bicycles, golf bags, and oversized airport suitcases.</p>
+            </div>
+          </div>
+          <div class="p-4">
+            <a href="https://wa.me/18297256386" data-wa-quick="fleet_gear" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-xs font-bold py-3 px-3 rounded-xl transition" data-i18n="fleet_cta">Reserve on WhatsApp →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tours" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-9">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral" data-i18n="tours_eyebrow">Guided North Coast Excursions</p>
+        <h2 class="font-display text-[30px] sm:text-[38px] font-extrabold text-marine leading-tight mt-1.5" data-i18n="tours_title">Explore Puerto Plata &amp; Paradise Island</h2>
+        <p class="text-sm sm:text-[15px] text-marine/70 mt-2 leading-relaxed" data-i18n="tours_desc">
+          Private, self-paced excursions starting from $45 with direct hotel or cruise port pickup and experienced bilingual local guidance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
+        <article class="bg-white border border-hairline rounded-[24px] overflow-hidden shadow-card flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-[16/11] img-fallback-bg overflow-hidden media-shield">
+              <img src="image-12.jpg" alt="Cayo Arena VIP Paradise Island" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
+              <div class="card-scrim absolute inset-0"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="bg-marine/90 text-white text-[11px] font-bold px-3 py-1 rounded-full tabular-nums" data-i18n="t1_dur">8 Hours</span>
+                <span class="bg-coral text-white text-xs font-extrabold px-3 py-1 rounded-full tabular-nums" data-i18n="tour_from">From $45</span>
+              </div>
+              <h3 class="absolute bottom-3.5 left-4 right-4 font-display text-white text-xl font-bold leading-snug" data-i18n="t1_title">Cayo Arena VIP Paradise Island</h3>
+            </div>
+            <div class="p-5 pb-0">
+              <p class="text-sm text-marine/75 leading-relaxed" data-i18n="t1_desc">
+                Crystal-clear coral sandbar surrounded by turquoise reefs and tropical fish—private round-trip transport to Punta Rucia with zero rush.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-[11px] font-semibold text-marine bg-seashell border border-hairline px-2.5 py-1 rounded-lg" data-i18n="tag_pickup">✓ Hotel / Port Pickup</span>
+                <span class="text-[11px] font-semibold text-marine bg-seashell border border-hairline px-2.5 py-1 rounded-lg" data-i18n="tag_bilingual">✓ Bilingual Guide</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-5">
+            <a href="https://wa.me/18297256386" data-wa-quick="tour_cayo" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold py-3 px-4 rounded-2xl transition" data-i18n="tour_cta">Inquire on WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="bg-white border border-hairline rounded-[24px] overflow-hidden shadow-card flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-[16/11] img-fallback-bg overflow-hidden media-shield">
+              <img src="image-1.jpg" alt="Los 27 Charcos de Damajagua 27 Waterfalls" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
+              <div class="card-scrim absolute inset-0"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="bg-marine/90 text-white text-[11px] font-bold px-3 py-1 rounded-full tabular-nums" data-i18n="t2_dur">8 Hours</span>
+                <span class="bg-coral text-white text-xs font-extrabold px-3 py-1 rounded-full tabular-nums" data-i18n="tour_from">From $45</span>
+              </div>
+              <h3 class="absolute bottom-3.5 left-4 right-4 font-display text-white text-xl font-bold leading-snug" data-i18n="t2_title">Los 27 Charcos de Damajagua</h3>
+            </div>
+            <div class="p-5 pb-0">
+              <p class="text-sm text-marine/75 leading-relaxed" data-i18n="t2_desc">
+                Jump, slide, and swim through Puerto Plata's famous 27 natural limestone waterfalls in lush jungle canyons with private door-to-door transport.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-[11px] font-semibold text-marine bg-seashell border border-hairline px-2.5 py-1 rounded-lg" data-i18n="tag_pickup">✓ Hotel / Port Pickup</span>
+                <span class="text-[11px] font-semibold text-marine bg-seashell border border-hairline px-2.5 py-1 rounded-lg" data-i18n="tag_bilingual">✓ Bilingual Guide</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-5">
+            <a href="https://wa.me/18297256386" data-wa-quick="tour_damajagua" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold py-3 px-4 rounded-2xl transition" data-i18n="tour_cta">Inquire on WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="bg-white border border-hairline rounded-[24px] overflow-hidden shadow-card flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-[16/11] img-fallback-bg overflow-hidden media-shield">
+              <img src="image-10.jpg" alt="Puerto Plata City Tour & Cable Car Teleferico" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
+              <div class="card-scrim absolute inset-0"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="bg-marine/90 text-white text-[11px] font-bold px-3 py-1 rounded-full" data-i18n="t3_dur">City &amp; Scenic</span>
+                <span class="bg-coral text-white text-xs font-extrabold px-3 py-1 rounded-full tabular-nums" data-i18n="tour_from">From $45</span>
+              </div>
+              <h3 class="absolute bottom-3.5 left-4 right-4 font-display text-white text-xl font-bold leading-snug" data-i18n="t3_title">Puerto Plata City &amp; Cable Car</h3>
+            </div>
+            <div class="p-5 pb-0">
+              <p class="text-sm text-marine/75 leading-relaxed" data-i18n="t3_desc">
+                Discover iconic Pink Street (Paseo de Doña Blanca), Umbrella &amp; Butterfly Streets, historic colonial center, rum factory &amp; Mount Isabel de Torres views.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-[11px] font-semibold text-marine bg-seashell border border-hairline px-2.5 py-1 rounded-lg" data-i18n="tag_pickup">✓ Hotel / Port Pickup</span>
+                <span class="text-[11px] font-semibold text-marine bg-seashell border border-hairline px-2.5 py-1 rounded-lg" data-i18n="tag_bilingual">✓ Bilingual Guide</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-5">
+            <a href="https://wa.me/18297256386" data-wa-quick="tour_city" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold py-3 px-4 rounded-2xl transition" data-i18n="tour_cta">Inquire on WhatsApp →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="bg-white border border-hairline rounded-[22px] p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4">
+          <span class="w-12 h-12 rounded-2xl bg-coral-tint text-coral flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-lg sm:text-xl font-bold text-marine" data-i18n="horse_title">Horseback Riding &amp; Custom North Coast Day Tours</h3>
+              <span class="text-xs font-extrabold text-coral bg-coral-tint px-2.5 py-0.5 rounded-full tabular-nums" data-i18n="tour_from">From $45</span>
+            </div>
+            <p class="text-xs sm:text-sm text-marine/70 mt-1" data-i18n="horse_desc">Scenic countryside and beach horseback trails, Cabarete beach hopping, or a private driver for the full day on your own schedule.</p>
+          </div>
+        </div>
+        <a href="https://wa.me/18297256386" data-wa-quick="tour_horse" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold px-5 py-3.5 rounded-2xl shrink-0 transition" data-i18n="horse_cta">Plan Custom Day on WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="felix" class="py-14 sm:py-20 bg-white border-y border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-stretch">
+        <div class="lg:col-span-6 bg-seashell border border-hairline rounded-[26px] overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/11] img-fallback-bg overflow-hidden media-shield">
+            <img src="image-20.jpg" alt="Felix Antonio Henriquez Cruz assisting passenger" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center" />
+            <span class="absolute top-4 left-4 bg-marine/95 text-brass text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-brass/40" data-i18n="felix_lic">Official Taxista #A 74</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-coral" data-i18n="felix_eyebrow">Your Licensed Local Host</p>
+              <h2 class="font-display text-2xl sm:text-[26px] font-extrabold text-marine mt-1">Felix Antonio Henríquez Cruz</h2>
+              <p class="text-xs font-semibold text-marine/65 mt-1">Pedro Clisante 1, Sosúa 57000 · +1 (829) 725-6386</p>
+              <p class="text-sm text-marine/75 mt-3 leading-relaxed" data-i18n="felix_bio">
+                Known across Sosúa, Cabarete, and Puerto Plata for calm, careful driving, spotless vehicles, and insider tips on local spots, beaches, and events—book directly with Felix with zero call centers or middlemen.
+              </p>
+            </div>
+            <div class="mt-5">
+              <a href="https://wa.me/18297256386" data-wa-quick="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold px-5 py-3 rounded-2xl transition" data-i18n="felix_cta">Message Felix Directly →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-marine text-white rounded-[26px] overflow-hidden flex flex-col justify-between border border-white/10">
+          <div class="relative aspect-[16/11] img-fallback-bg overflow-hidden media-shield">
+            <img src="image-8.jpg" alt="Happy family greeted at Dominican Republic airport terminal" draggable="false" onerror="SosuaApp.handleImgError(this)" class="w-full h-full object-cover object-center" />
+            <div class="card-scrim absolute inset-0"></div>
+            <span class="absolute bottom-4 left-4 bg-coral text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="arrivals_tag">Real Airport Meet &amp; Greet</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white" data-i18n="arrivals_title">Welcomed Right Outside Arrivals</h3>
+              <p class="text-sm text-white/80 mt-2 leading-relaxed" data-i18n="arrivals_desc">
+                Your driver tracks your flight in real time, waits free of charge if your plane or customs line is delayed, assists with every bag, and takes your group straight to your hotel or villa.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-brass text-base font-bold">4.7 ★</span>
+                <span class="text-xs font-semibold text-white/85" data-i18n="arrivals_stat">45 Verified Google Reviews</span>
+              </div>
+              <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8eb1e385e510a387:0x2681ebeae9e60e83" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brass hover:underline" data-i18n="arrivals_link">View on Maps ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <article class="bg-seashell border border-hairline rounded-[22px] p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-brass text-sm tracking-tight" aria-label="5 stars">★★★★★</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-coral bg-coral-tint px-2.5 py-1 rounded-full" data-i18n="r1_tag">Safe &amp; Punctual</span>
+            </div>
+            <p class="text-sm text-marine/85 leading-relaxed" data-i18n="r1_body">
+              "Felix was waiting right outside POP arrivals with a spotless Suburban. Careful, smooth driving all the way to Sosúa and super easy to coordinate on WhatsApp."
+            </p>
+          </div>
+          <p class="text-xs font-bold text-marine mt-4 pt-3 border-t border-hairline" data-i18n="r1_author">Verified Google Reviewer · POP Airport</p>
+        </article>
+
+        <article class="bg-seashell border border-hairline rounded-[22px] p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-brass text-sm tracking-tight" aria-label="5 stars">★★★★★</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-coral bg-coral-tint px-2.5 py-1 rounded-full" data-i18n="r2_tag">Local Insider</span>
+            </div>
+            <p class="text-sm text-marine/85 leading-relaxed" data-i18n="r2_body">
+              "More than just a taxi—Felix knows every safe beach, restaurant, and local event around Sosúa and Cabarete. Always on time, professional, and completely reliable."
+            </p>
+          </div>
+          <p class="text-xs font-bold text-marine mt-4 pt-3 border-t border-hairline" data-i18n="r2_author">Verified Google Reviewer · Sosúa &amp; Cabarete</p>
+        </article>
+
+        <article class="bg-seashell border border-hairline rounded-[22px] p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-brass text-sm tracking-tight" aria-label="5 stars">★★★★★</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-coral bg-coral-tint px-2.5 py-1 rounded-full" data-i18n="r3_tag">Cruise &amp; Groups</span>
+            </div>
+            <p class="text-sm text-marine/85 leading-relaxed" data-i18n="r3_body">
+              "Booked their private van for our family excursion from the cruise port. Clean A/C, fair fixed price with no surprises, and had us back at the ship with plenty of time."
+            </p>
+          </div>
+          <p class="text-xs font-bold text-marine mt-4 pt-3 border-t border-hairline" data-i18n="r3_author">Verified Google Reviewer · Puerto Plata</p>
+        </article>
+      </div>
+
+      <div class="text-center">
+        <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8eb1e385e510a387:0x2681ebeae9e60e83" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-marine hover:bg-marine-mid text-white text-sm font-bold px-6 py-3.5 rounded-2xl shadow-card transition">
+          <span class="text-brass">4.7 ★</span>
+          <span data-i18n="reviews_btn">Read All 45 Google Reviews ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-marine text-white pt-14 pb-28 md:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <p class="font-display text-xl font-extrabold tracking-tight text-white">TAXI SOSUA PREMIUM</p>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-brass mt-1">Felix Antonio Henríquez Cruz · License #A 74</p>
+          <p class="text-sm text-white/75 mt-3 leading-relaxed" data-i18n="footer_desc">
+            Licensed 24/7 private airport transfers, Amber Cove &amp; Taíno Bay cruise port pickups, and guided North Coast excursions based in Sosúa, Dominican Republic.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="text-[11px] font-semibold text-white/90 bg-white/10 border border-white/15 px-3 py-1 rounded-full" data-i18n="pay_card">Credit &amp; Debit Cards</span>
+            <span class="text-[11px] font-semibold text-white/90 bg-white/10 border border-white/15 px-3 py-1 rounded-full">PayPal</span>
+            <span class="text-[11px] font-semibold text-white/90 bg-white/10 border border-white/15 px-3 py-1 rounded-full" data-i18n="pay_cash">Cash (USD &amp; DOP)</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-sm">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-coral" data-i18n="footer_contact">Direct Contact</p>
+          <p class="text-white/85">Pedro Clisante 1, Sosúa 57000, Dominican Republic</p>
+          <p class="text-white/85" data-i18n="footer_hours">Open 24 Hours · Monday – Sunday</p>
+          <p>
+            <a href="tel:+18297256386" class="font-bold text-white hover:text-brass transition-colors tabular-nums">+1 (829) 725-6386</a>
+          </p>
+          <p>
+            <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x8eb1e385e510a387:0x2681ebeae9e60e83" target="_blank" rel="noopener noreferrer" class="text-brass font-semibold hover:underline" data-i18n="footer_maps">Google Maps Profile (4.7 ★ · 45 Reviews) ↗</a>
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-coral mb-3" data-i18n="footer_ready">Instant Dispatch</p>
+            <a href="https://wa.me/18297256386" data-wa-quick="general" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold px-4 py-3.5 rounded-2xl transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2z"/>
+              </svg>
+              <span data-i18n="footer_wa">WhatsApp Felix</span>
+            </a>
+          </div>
+          <p class="text-xs text-white/60" data-i18n="footer_langs">English &amp; Español · Direct Reply</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65">
+        <p>© <span id="current-year"></span> Taxi Sosua Premium. <span data-i18n="footer_rights">All rights reserved.</span></p>
+        <a href="https://studiomogli.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-brass/50 text-white/80 hover:text-white transition">
+          <span data-i18n="credit_crafted">Crafted by</span>
+          <span class="text-brass font-bold tracking-wide">Studio Mogli</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-marine/95 backdrop-blur-md border-t border-white/15 px-4 pt-2.5 sticky-safe shadow-[0_-10px_28px_rgba(0,0,0,0.28)]">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-[11px] font-bold text-brass leading-tight tabular-nums" data-i18n="dock_rate">From $30 Cruise · $36 POP</p>
+        <p class="text-[10px] text-white/75 truncate mt-0.5" data-i18n="dock_sub">4.7 ★ · Open 24/7 · Direct</p>
+      </div>
+      <a href="https://wa.me/18297256386" data-wa-quick="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg shadow-wa/30 shrink-0 transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2z"/>
+        </svg>
+        <span data-i18n="dock_cta">WhatsApp Felix</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="sm-portal-backdrop" aria-hidden="true"></div>
+
+  <div id="sm-route-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-route-heading" class="sm-portal-sheet bg-white border-t md:border border-hairline shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-hairline">
+      <div>
+        <p id="sheet-route-sub" class="text-[10px] font-bold uppercase tracking-[0.18em] text-coral">Airport Transfer</p>
+        <h3 id="sheet-route-heading" class="font-display text-xl font-bold text-marine mt-0.5" data-i18n="field_route_label">Select Route or Service</h3>
+      </div>
+      <button type="button" onclick="SosuaApp.closeSheets(true)" aria-label="Close" class="w-9 h-9 rounded-full bg-seashell hover:bg-hairline text-marine inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="route-list-container" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <div id="sm-pax-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-pax-heading" class="sm-portal-sheet bg-white border-t md:border border-hairline shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-hairline">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-coral" data-i18n="desk_eyebrow">Instant Direct Booking</p>
+        <h3 id="sheet-pax-heading" class="font-display text-xl font-bold text-marine mt-0.5" data-i18n="field_pax_label">Passengers</h3>
+      </div>
+      <button type="button" onclick="SosuaApp.closeSheets(true)" aria-label="Close" class="w-9 h-9 rounded-full bg-seashell hover:bg-hairline text-marine inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="pax-list-container" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <div id="sm-date-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-date-heading" class="sm-portal-sheet bg-white border-t md:border border-hairline shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-hairline">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-coral" data-i18n="desk_eyebrow">Instant Direct Booking</p>
+        <h3 id="sheet-date-heading" class="font-display text-xl font-bold text-marine mt-0.5" data-i18n="field_date_label">Date (Optional)</h3>
+      </div>
+      <button type="button" onclick="SosuaApp.closeSheets(true)" aria-label="Close" class="w-9 h-9 rounded-full bg-seashell hover:bg-hairline text-marine inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between mb-3">
+      <button type="button" id="cal-prev-btn" onclick="SosuaApp.shiftMonth(-1)" aria-label="Previous Month" class="w-9 h-9 rounded-xl bg-seashell hover:bg-hairline text-marine inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <span id="cal-month-label" class="font-display text-base font-bold text-marine"></span>
+      <button type="button" id="cal-next-btn" onclick="SosuaApp.shiftMonth(1)" aria-label="Next Month" class="w-9 h-9 rounded-xl bg-seashell hover:bg-hairline text-marine inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+    </div>
+
+    <div id="cal-weekdays" class="grid grid-cols-7 gap-1 mb-1.5 text-center text-[11px] font-bold text-marine/55"></div>
+    <div id="cal-days-grid" class="grid grid-cols-7 gap-1 tabular-nums"></div>
+
+    <div class="flex items-center justify-between gap-3 mt-5 pt-4 border-t border-hairline">
+      <button type="button" onclick="SosuaApp.clearDate()" class="px-4 py-2.5 rounded-xl bg-seashell hover:bg-hairline text-xs font-bold text-marine transition" data-i18n="cal_clear">Clear</button>
+      <button type="button" onclick="SosuaApp.selectToday()" class="px-4 py-2.5 rounded-xl bg-marine hover:bg-marine-mid text-xs font-bold text-white transition" data-i18n="cal_today">Today</button>
+    </div>
+  </div>
+
+  <script>
+    window.SosuaApp = (function () {
+      'use strict';
+
+      const WA_NUMBER = '18297256386';
+      const WA_BASE = 'https://wa.me/' + WA_NUMBER;
+      const STORAGE_KEY = 'sosua_felix_lang';
+
+      let lang = 'en';
+      let mode = 'airport';
+      let activeSheet = null;
+
+      const selectedRoutes = {
+        airport: 'pop',
+        cruise: 'amber_cove',
+        tours: 'damajagua'
+      };
+      let selectedPax = '1-3';
+      let selectedDate = null;
+
+      const nowLocal = new Date();
+      let calYear = nowLocal.getFullYear();
+      let calMonth = nowLocal.getMonth();
+
+      const MODE_ROUTES = {
+        airport: [
+          {
+            id: 'pop',
+            code: 'POP',
+            price: 36,
+            en: { name: 'Puerto Plata (POP) & Hotels', time: '15–40 min', fare: 'From $36 USD', strip: 'Starting Reference: From $36 USD · Fixed Per Vehicle' },
+            es: { name: 'Aeropuerto Puerto Plata (POP) y Hoteles', time: '15–40 min', fare: 'Desde $36 USD', strip: 'Tarifa de Referencia: Desde $36 USD · Precio Fijo por Vehículo' }
+          },
+          {
+            id: 'azs',
+            code: 'AZS',
+            price: 70,
+            en: { name: 'Samaná / Las Terrenas / El Catey (AZS)', time: '2h 30m', fare: 'From $70 USD', strip: 'Starting Reference: From $70 USD · Fixed Per Vehicle' },
+            es: { name: 'Samaná / Las Terrenas / El Catey (AZS)', time: '2h 30m', fare: 'Desde $70 USD', strip: 'Tarifa de Referencia: Desde $70 USD · Precio Fijo por Vehículo' }
+          },
+          {
+            id: 'sti',
+            code: 'STI',
+            price: 84,
+            en: { name: 'Santiago (STI) & Hotels', time: '1h 10m', fare: 'From $84 USD', strip: 'Starting Reference: From $84 USD · Fixed Per Vehicle' },
+            es: { name: 'Aeropuerto Santiago (STI) y Hoteles', time: '1h 10m', fare: 'Desde $84 USD', strip: 'Tarifa de Referencia: Desde $84 USD · Precio Fijo por Vehículo' }
+          },
+          {
+            id: 'sdq',
+            code: 'SDQ',
+            price: 180,
+            en: { name: 'Santo Domingo (SDQ)', time: '3h 30m', fare: 'From $180 USD', strip: 'Starting Reference: From $180 USD · Fixed Per Vehicle' },
+            es: { name: 'Aeropuerto Santo Domingo (SDQ)', time: '3h 30m', fare: 'Desde $180 USD', strip: 'Tarifa de Referencia: Desde $180 USD · Precio Fijo por Vehículo' }
+          },
+          {
+            id: 'lrm',
+            code: 'LRM',
+            price: 260,
+            en: { name: 'La Romana / Bayahibe (LRM)', time: '4h 30m', fare: 'From $260 USD', strip: 'Starting Reference: From $260 USD · Fixed Per Vehicle' },
+            es: { name: 'La Romana / Bayahibe (LRM)', time: '4h 30m', fare: 'Desde $260 USD', strip: 'Tarifa de Referencia: Desde $260 USD · Precio Fijo por Vehículo' }
+          },
+          {
+            id: 'puj',
+            code: 'PUJ',
+            price: 269,
+            en: { name: 'Punta Cana / Bávaro / Cap Cana (PUJ)', time: '4h 30m', fare: 'From $269 USD', strip: 'Starting Reference: From $269 USD · Fixed Per Vehicle' },
+            es: { name: 'Punta Cana / Bávaro / Cap Cana (PUJ)', time: '4h 30m', fare: 'Desde $269 USD', strip: 'Tarifa de Referencia: Desde $269 USD · Precio Fijo por Vehículo' }
+          },
+          {
+            id: 'local',
+            code: '24/7',
+            price: null,
+            en: { name: 'Local Sosúa / Cabarete Ride', time: '24/7', fare: 'Custom Quote', strip: 'Custom Quote · Confirmed Direct with Felix' },
+            es: { name: 'Traslado Local Sosúa / Cabarete', time: '24/7', fare: 'Cotización Directa', strip: 'Cotización Directa · Confirmado al Instante con Felix' }
+          }
+        ],
+        cruise: [
+          {
+            id: 'amber_cove',
+            code: 'PORT',
+            price: 30,
+            en: { name: 'Amber Cove Cruise Port', time: '10 min', fare: 'From $30 USD', strip: 'Starting Reference: From $30 USD · On-Time Ship Return' },
+            es: { name: 'Puerto de Cruceros Amber Cove', time: '10 min', fare: 'Desde $30 USD', strip: 'Tarifa de Referencia: Desde $30 USD · Regreso Puntual al Barco' }
+          },
+          {
+            id: 'taino_bay',
+            code: 'PORT',
+            price: 30,
+            en: { name: 'Taíno Bay Cruise Port', time: '5 min', fare: 'From $30 USD', strip: 'Starting Reference: From $30 USD · On-Time Ship Return' },
+            es: { name: 'Puerto de Cruceros Taíno Bay', time: '5 min', fare: 'Desde $30 USD', strip: 'Tarifa de Referencia: Desde $30 USD · Regreso Puntual al Barco' }
+          },
+          {
+            id: 'shore_excursion',
+            code: 'VIP',
+            price: 45,
+            en: { name: 'Private Shore Excursion', time: 'Custom', fare: 'From $45 USD', strip: 'Starting Reference: From $45 USD · Private Driver & Guide' },
+            es: { name: 'Excursión Privada de Crucero', time: 'A tu ritmo', fare: 'Desde $45 USD', strip: 'Tarifa de Referencia: Desde $45 USD · Chofer y Guía Privado' }
+          }
+        ],
+        tours: [
+          {
+            id: 'damajagua',
+            code: '8HR',
+            price: 45,
+            en: { name: 'Los 27 Charcos de Damajagua', time: '8 hrs', fare: 'From $45 USD', strip: 'Starting Reference: From $45 USD · Hotel Pickup + Bilingual Guide' },
+            es: { name: 'Los 27 Charcos de Damajagua', time: '8 hrs', fare: 'Desde $45 USD', strip: 'Tarifa de Referencia: Desde $45 USD · Recogida + Guía Bilingüe' }
+          },
+          {
+            id: 'cayo_arena',
+            code: '8HR',
+            price: 45,
+            en: { name: 'Cayo Arena VIP Paradise Island', time: '8 hrs', fare: 'From $45 USD', strip: 'Starting Reference: From $45 USD · Hotel Pickup + Bilingual Guide' },
+            es: { name: 'Cayo Arena VIP Isla Paraíso', time: '8 hrs', fare: 'Desde $45 USD', strip: 'Tarifa de Referencia: Desde $45 USD · Recogida + Guía Bilingüe' }
+          },
+          {
+            id: 'city_tour',
+            code: 'CITY',
+            price: 45,
+            en: { name: 'Puerto Plata City Tour & Cable Car', time: 'Half/Full Day', fare: 'From $45 USD', strip: 'Starting Reference: From $45 USD · Pink & Butterfly Streets' },
+            es: { name: 'Tour Ciudad Puerto Plata y Teleférico', time: 'Medio/Día', fare: 'Desde $45 USD', strip: 'Tarifa de Referencia: Desde $45 USD · Calle Rosada y Mariposas' }
+          },
+          {
+            id: 'horseback',
+            code: 'TOUR',
+            price: 45,
+            en: { name: 'Horseback Riding & Beach Trail', time: 'Half Day', fare: 'From $45 USD', strip: 'Starting Reference: From $45 USD · Private Pickup Included' },
+            es: { name: 'Cabalgata por Playa y Campo', time: 'Medio Día', fare: 'Desde $45 USD', strip: 'Tarifa de Referencia: Desde $45 USD · Recogida Privada Incluida' }
+          }
+        ]
+      };
+
+      const PAX_OPTIONS = [
+        {
+          id: '1-3',
+          badge: '1–3',
+          en: { label: '1–3 Passengers', sub: 'Executive SUV or Private Sedan' },
+          es: { label: '1–3 Pasajeros', sub: 'SUV Ejecutiva o Vehículo Privado' }
+        },
+        {
+          id: '4-6',
+          badge: '4–6',
+          en: { label: '4–6 Passengers', sub: 'Chevrolet Suburban LTZ or Toyota Sienna' },
+          es: { label: '4–6 Pasajeros', sub: 'Chevrolet Suburban LTZ o Toyota Sienna' }
+        },
+        {
+          id: '7-8',
+          badge: '7–8',
+          en: { label: '7–8 Passengers', sub: 'Hyundai H1 Executive Van' },
+          es: { label: '7–8 Pasajeros', sub: 'Van Ejecutiva Hyundai H1' }
+        },
+        {
+          id: '9-14',
+          badge: '9–14',
+          en: { label: '9–14 Group', sub: 'Branded 14-Pax High-Roof Minibus' },
+          es: { label: 'Grupo 9–14', sub: 'Minibús Techo Alto hasta 14 Personas' }
+        }
+      ];
+
+      const MONTHS = {
+        en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        es: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+      };
+
+      const WEEKDAYS = {
+        en: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+        es: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá']
+      };
+
+      const MODE_META = {
+        airport: {
+          en: { modeName: 'Airport Transfer', sheetSub: 'Airport Transfer', ctxLabel: 'Flight Number (Optional)', ctxPlaceholder: 'e.g. AA 1420 / JB 809' },
+          es: { modeName: 'Traslado de Aeropuerto', sheetSub: 'Traslado de Aeropuerto', ctxLabel: 'Número de Vuelo (Opcional)', ctxPlaceholder: 'ej. AA 1420 / JB 809' }
+        },
+        cruise: {
+          en: { modeName: 'Cruise Port Transfer', sheetSub: 'Cruise Port Express', ctxLabel: 'Cruise Ship Name (Optional)', ctxPlaceholder: 'e.g. Carnival Mardi Gras / Norwegian' },
+          es: { modeName: 'Traslado Puerto de Cruceros', sheetSub: 'Puerto de Cruceros', ctxLabel: 'Nombre del Crucero (Opcional)', ctxPlaceholder: 'ej. Carnival Mardi Gras / Norwegian' }
+        },
+        tours: {
+          en: { modeName: 'North Coast Guided Tour', sheetSub: 'North Coast Excursion', ctxLabel: 'Hotel / Resort Pickup (Optional)', ctxPlaceholder: 'e.g. Sosúa, Cabarete or Resort Name' },
+          es: { modeName: 'Excursión Costa Norte', sheetSub: 'Excursión Costa Norte', ctxLabel: 'Hotel / Lugar de Recogida (Opcional)', ctxPlaceholder: 'ej. Sosúa, Cabarete o Nombre del Resort' }
+        }
+      };
+
+      const I18N = {
+        en: {
+          nav_cruise: 'Cruise Ports',
+          nav_rates: 'Airport Rates',
+          nav_fleet: 'Fleet',
+          nav_tours: 'North Coast Tours',
+          nav_reviews: 'Meet Felix (4.7★)',
+          nav_whatsapp: 'WhatsApp',
+          hero_badge: '(45 Google Reviews) · Open 24/7 · License #A 74 ↗',
+          hero_title: 'Private Airport, Cruise Port &amp; North Coast Transfers.',
+          hero_subtitle: 'Direct fixed-rate rides across Sosúa, Cabarete, Puerto Plata, Amber Cove &amp; Taíno Bay. Travel in Chevrolet Suburbans and executive vans with <strong class="text-white font-semibold">Felix Antonio Henríquez Cruz</strong>—zero agency markup.',
+          hero_stat1_k: 'Cruise Ports',
+          hero_stat1_v: 'From $30',
+          hero_stat2_k: 'POP Airport',
+          hero_stat2_v: 'From $36',
+          hero_stat3_k: 'Guided Tours',
+          hero_stat3_v: 'From $45',
+          desk_eyebrow: 'Instant Direct Booking',
+          desk_title: 'Configure Your Ride',
+          desk_live: '24/7 Dispatch',
+          mode_airport: 'Airport',
+          mode_cruise: 'Cruise Port',
+          mode_tours: 'Tours',
+          cruise_seal_title: 'On-Time Return to Ship Guaranteed',
+          cruise_seal_sub: 'Amber Cove (10 min) &amp; Taíno Bay (5 min) ship-time tracked',
+          field_route_label: 'Select Route or Service',
+          field_pax_label: 'Passengers',
+          field_date_label: 'Date (Optional)',
+          date_placeholder: 'Select Date',
+          fare_badge_private: 'Private',
+          desk_cta: 'Reserve Direct with Felix on WhatsApp',
+          desk_foot_note: 'Pay by Card, PayPal, or Cash (USD / DOP) · Instant confirmation',
+          guar_1_t: 'Flight &amp; Ship Tracking',
+          guar_1_d: 'Real-time arrival monitoring',
+          guar_2_t: 'Free Delay Waiting',
+          guar_2_d: 'Zero extra wait charges',
+          guar_3_t: 'Child Seats &amp; Insured',
+          guar_3_d: 'Full commercial coverage',
+          guar_4_t: 'Fixed Per-Vehicle Rates',
+          guar_4_d: 'No hidden surcharges',
+          pay_label: 'Accepted Payments:',
+          pay_card: 'Credit &amp; Debit Cards',
+          pay_cash: 'Cash (USD &amp; DOP)',
+          cruise_eyebrow: 'Cruise Port Express',
+          cruise_title: 'Amber Cove &amp; Taíno Bay Private Pickups',
+          cruise_desc: 'Skip crowded ship buses and port queues. Step straight into a private air-conditioned SUV or van for custom beach days, city highlights, or direct transfers—timed strictly to your ship\'s all-aboard schedule.',
+          cruise_guarantee: 'Guaranteed On-Time Return to Ship',
+          port_ac_time: '10 min to Puerto Plata',
+          port_ac_price: 'From $30',
+          port_ac_desc: 'Private pickup at the Amber Cove main gate for express shore excursions, Sosúa beach drops, 27 Waterfalls, or custom multi-stop island rides.',
+          port_tb_time: '5 min to Downtown',
+          port_tb_price: 'From $30',
+          port_tb_desc: 'Fast private dispatch right outside Taíno Bay for Pink Street, Butterfly Street, Cable Car tours, Sosúa &amp; Cabarete beaches, or airport transfers.',
+          port_cta: 'Reserve Port Pickup on WhatsApp',
+          rates_eyebrow: '6-Zone Fixed Airport Matrix',
+          rates_title: 'Transparent Per-Vehicle Airport Rates',
+          rates_desc: 'Door-to-door private transfers connecting Sosúa, Cabarete &amp; Puerto Plata with every major Dominican airport. Tap any zone to confirm directly on WhatsApp.',
+          rates_pill: 'Fixed Per Vehicle · Not Per Person',
+          z_pop_time: '15–40 min',
+          z_pop_name: 'Puerto Plata Airport (POP) &amp; Hotels',
+          z_pop_sub: 'Sosúa, Cabarete, Playa Dorada &amp; Cofresí',
+          z_azs_name: 'Samaná / Las Terrenas / El Catey',
+          z_azs_sub: 'Scenic North Coast peninsula transfer',
+          z_sti_name: 'Santiago Airport (STI) &amp; Hotels',
+          z_sti_sub: 'Cibao International direct private transfer',
+          z_sdq_name: 'Santo Domingo Airport (SDQ)',
+          z_sdq_sub: 'Las Américas &amp; capital city transfers',
+          z_lrm_name: 'La Romana / Bayahibe',
+          z_lrm_sub: 'Casa de Campo, cruise port &amp; resorts',
+          z_puj_name: 'Punta Cana / Bávaro / Cap Cana',
+          z_puj_sub: 'Long-haul private highway comfort',
+          from_label: 'Starting Fare',
+          zone_cta: 'Book →',
+          fleet_eyebrow: 'Real Private Fleet',
+          fleet_title: 'Executive Suburbans, Vans &amp; 14-Pax Minibuses',
+          fleet_desc: 'Multi-vehicle availability for solo travelers, families, weddings, cruise groups, and Cabarete sports gear—every vehicle kept spotless with cold A/C and commercial insurance.',
+          fleet_hero1_tag: 'Multi-Vehicle Convoy',
+          fleet_hero1_title: 'Dedicated Executive SUV Fleet Ready 24/7',
+          fleet_hero1_sub: 'Multiple black Chevrolet Suburbans available for weddings, VIP delegations &amp; simultaneous arrivals.',
+          fleet_hero2_tag: 'Flagship VIP',
+          fleet_hero2_title: 'Premium Resort Portico Service',
+          fleet_hero2_sub: 'Direct hotel, villa, and gated community pickups across Sosúa &amp; Cabarete.',
+          f1_cap: '1–6 Passengers',
+          f1_title: 'Chevrolet Suburban LTZ',
+          f1_desc: 'Plush beige leather interior, dark privacy tint, dual-zone cold A/C &amp; executive ride comfort.',
+          f2_cap: '1–8 Passengers',
+          f2_title: 'Toyota Sienna &amp; Hyundai H1',
+          f2_desc: 'Spacious executive vans built for families, resort transfers, and smooth long-distance highway trips.',
+          f3_cap: 'Up to 14 Pax',
+          f3_title: 'Branded Group Minibus',
+          f3_desc: 'High-roof Taxi Sosua Premium shuttle for cruise ship groups, weddings, and private North Coast tours.',
+          f4_cap: 'Gear Ready',
+          f4_title: 'Luggage, Golf &amp; Cabarete Gear',
+          f4_desc: 'Extra cargo capacity for surfboards, kite gear, bicycles, golf bags, and oversized airport suitcases.',
+          fleet_cta: 'Reserve on WhatsApp →',
+          tours_eyebrow: 'Guided North Coast Excursions',
+          tours_title: 'Explore Puerto Plata &amp; Paradise Island',
+          tours_desc: 'Private, self-paced excursions starting from $45 with direct hotel or cruise port pickup and experienced bilingual local guidance.',
+          t1_dur: '8 Hours',
+          t1_title: 'Cayo Arena VIP Paradise Island',
+          t1_desc: 'Crystal-clear coral sandbar surrounded by turquoise reefs and tropical fish—private round-trip transport to Punta Rucia with zero rush.',
+          t2_dur: '8 Hours',
+          t2_title: 'Los 27 Charcos de Damajagua',
+          t2_desc: 'Jump, slide, and swim through Puerto Plata\'s famous 27 natural limestone waterfalls in lush jungle canyons with private door-to-door transport.',
+          t3_dur: 'City &amp; Scenic',
+          t3_title: 'Puerto Plata City &amp; Cable Car',
+          t3_desc: 'Discover iconic Pink Street (Paseo de Doña Blanca), Umbrella &amp; Butterfly Streets, historic colonial center, rum factory &amp; Mount Isabel de Torres views.',
+          tour_from: 'From $45',
+          tag_pickup: '✓ Hotel / Port Pickup',
+          tag_bilingual: '✓ Bilingual Guide',
+          tour_cta: 'Inquire on WhatsApp →',
+          horse_title: 'Horseback Riding &amp; Custom North Coast Day Tours',
+          horse_desc: 'Scenic countryside and beach horseback trails, Cabarete beach hopping, or a private driver for the full day on your own schedule.',
+          horse_cta: 'Plan Custom Day on WhatsApp →',
+          felix_lic: 'Official Taxista #A 74',
+          felix_eyebrow: 'Your Licensed Local Host',
+          felix_bio: 'Known across Sosúa, Cabarete, and Puerto Plata for calm, careful driving, spotless vehicles, and insider tips on local spots, beaches, and events—book directly with Felix with zero call centers or middlemen.',
+          felix_cta: 'Message Felix Directly →',
+          arrivals_tag: 'Real Airport Meet &amp; Greet',
+          arrivals_title: 'Welcomed Right Outside Arrivals',
+          arrivals_desc: 'Your driver tracks your flight in real time, waits free of charge if your plane or customs line is delayed, assists with every bag, and takes your group straight to your hotel or villa.',
+          arrivals_stat: '45 Verified Google Reviews',
+          arrivals_link: 'View on Maps ↗',
+          r1_tag: 'Safe &amp; Punctual',
+          r1_body: '"Felix was waiting right outside POP arrivals with a spotless Suburban. Careful, smooth driving all the way to Sosúa and super easy to coordinate on WhatsApp."',
+          r1_author: 'Verified Google Reviewer · POP Airport',
+          r2_tag: 'Local Insider',
+          r2_body: '"More than just a taxi—Felix knows every safe beach, restaurant, and local event around Sosúa and Cabarete. Always on time, professional, and completely reliable."',
+          r2_author: 'Verified Google Reviewer · Sosúa &amp; Cabarete',
+          r3_tag: 'Cruise &amp; Groups',
+          r3_body: '"Booked their private van for our family excursion from the cruise port. Clean A/C, fair fixed price with no surprises, and had us back at the ship with plenty of time."',
+          r3_author: 'Verified Google Reviewer · Puerto Plata',
+          reviews_btn: 'Read All 45 Google Reviews ↗',
+          footer_desc: 'Licensed 24/7 private airport transfers, Amber Cove &amp; Taíno Bay cruise port pickups, and guided North Coast excursions based in Sosúa, Dominican Republic.',
+          footer_contact: 'Direct Contact',
+          footer_hours: 'Open 24 Hours · Monday – Sunday',
+          footer_maps: 'Google Maps Profile (4.7 ★ · 45 Reviews) ↗',
+          footer_ready: 'Instant Dispatch',
+          footer_wa: 'WhatsApp Felix',
+          footer_langs: 'English &amp; Español · Direct Reply',
+          footer_rights: 'All rights reserved.',
+          credit_crafted: 'Crafted by',
+          dock_rate: 'From $30 Cruise · $36 POP',
+          dock_sub: '4.7 ★ · Open 24/7 · Direct',
+          dock_cta: 'WhatsApp Felix',
+          cal_clear: 'Clear',
+          cal_today: 'Today'
+        },
+        es: {
+          nav_cruise: 'Cruceros',
+          nav_rates: 'Tarifas Aeropuerto',
+          nav_fleet: 'Flota',
+          nav_tours: 'Excursiones',
+          nav_reviews: 'Conoce a Felix (4.7★)',
+          nav_whatsapp: 'WhatsApp',
+          hero_badge: '(45 Reseñas en Google) · 24/7 · Licencia #A 74 ↗',
+          hero_title: 'Traslados Privados de Aeropuerto, Cruceros y Costa Norte.',
+          hero_subtitle: 'Tarifas fijas directas en Sosúa, Cabarete, Puerto Plata, Amber Cove y Taíno Bay. Viaja en Chevrolet Suburban y vans ejecutivas con <strong class="text-white font-semibold">Felix Antonio Henríquez Cruz</strong>—sin intermediarios.',
+          hero_stat1_k: 'Cruceros',
+          hero_stat1_v: 'Desde $30',
+          hero_stat2_k: 'Aeropuerto POP',
+          hero_stat2_v: 'Desde $36',
+          hero_stat3_k: 'Excursiones',
+          hero_stat3_v: 'Desde $45',
+          desk_eyebrow: 'Reserva Directa al Instante',
+          desk_title: 'Configura tu Traslado',
+          desk_live: 'Despacho 24/7',
+          mode_airport: 'Aeropuerto',
+          mode_cruise: 'Cruceros',
+          mode_tours: 'Tours',
+          cruise_seal_title: 'Regreso Puntual al Barco Garantizado',
+          cruise_seal_sub: 'Amber Cove (10 min) y Taíno Bay (5 min) con control de horario',
+          field_route_label: 'Selecciona Ruta o Servicio',
+          field_pax_label: 'Pasajeros',
+          field_date_label: 'Fecha (Opcional)',
+          date_placeholder: 'Elegir Fecha',
+          fare_badge_private: 'Privado',
+          desk_cta: 'Reservar Directo con Felix por WhatsApp',
+          desk_foot_note: 'Pago con Tarjeta, PayPal o Efectivo (USD / DOP) · Confirmación inmediata',
+          guar_1_t: 'Rastreo de Vuelo y Barco',
+          guar_1_d: 'Monitoreo en tiempo real',
+          guar_2_t: 'Espera Gratis por Retraso',
+          guar_2_d: 'Sin cargos ocultos por demora',
+          guar_3_t: 'Silla de Bebé y Seguro',
+          guar_3_d: 'Cobertura comercial completa',
+          guar_4_t: 'Precio Fijo por Vehículo',
+          guar_4_d: 'Sin tarifas sorpresa',
+          pay_label: 'Pagos Aceptados:',
+          pay_card: 'Tarjetas Crédito y Débito',
+          pay_cash: 'Efectivo (USD y DOP)',
+          cruise_eyebrow: 'Expreso de Cruceros',
+          cruise_title: 'Recogidas Privadas en Amber Cove y Taíno Bay',
+          cruise_desc: 'Evita buses llenos y filas en el puerto. Sube directo a una SUV o van privada con aire frío para playas, tours de ciudad o traslados—siempre ajustados al horario de embarque de tu barco.',
+          cruise_guarantee: 'Regreso Puntual al Barco Garantizado',
+          port_ac_time: '10 min a Puerto Plata',
+          port_ac_price: 'Desde $30',
+          port_ac_desc: 'Recogida privada en la salida principal de Amber Cove para excursiones rápidas, playas de Sosúa, 27 Charcos o recorridos a tu medida.',
+          port_tb_time: '5 min al Centro',
+          port_tb_price: 'Desde $30',
+          port_tb_desc: 'Despacho inmediato saliendo de Taíno Bay hacia Calle Rosada, Calle de las Mariposas, Teleférico, playas de Sosúa y Cabarete o aeropuertos.',
+          port_cta: 'Reservar Recogida en Puerto',
+          rates_eyebrow: 'Matriz Fija de 6 Zonas',
+          rates_title: 'Tarifas Transparentes por Vehículo',
+          rates_desc: 'Traslados privados puerta a puerta conectando Sosúa, Cabarete y Puerto Plata con los principales aeropuertos del país. Toca cualquier zona para confirmar directo por WhatsApp.',
+          rates_pill: 'Precio Fijo por Vehículo · No por Persona',
+          z_pop_time: '15–40 min',
+          z_pop_name: 'Aeropuerto Puerto Plata (POP) y Hoteles',
+          z_pop_sub: 'Sosúa, Cabarete, Playa Dorada y Cofresí',
+          z_azs_name: 'Samaná / Las Terrenas / El Catey',
+          z_azs_sub: 'Traslado panorámico a la península',
+          z_sti_name: 'Aeropuerto Santiago (STI) y Hoteles',
+          z_sti_sub: 'Traslado privado directo desde el Cibao',
+          z_sdq_name: 'Aeropuerto Santo Domingo (SDQ)',
+          z_sdq_sub: 'Las Américas y ciudad capital',
+          z_lrm_name: 'La Romana / Bayahibe',
+          z_lrm_sub: 'Casa de Campo, muelle y hoteles',
+          z_puj_name: 'Punta Cana / Bávaro / Cap Cana',
+          z_puj_sub: 'Comodidad privada en carretera larga',
+          from_label: 'Tarifa Desde',
+          zone_cta: 'Reservar →',
+          fleet_eyebrow: 'Flota Privada Real',
+          fleet_title: 'Suburbans Ejecutivas, Vans y Minibús de 14 Pasajeros',
+          fleet_desc: 'Disponibilidad de múltiples vehículos para viajeros solos, familias, bodas, grupos de crucero y equipo deportivo de Cabarete—unidades impecables con aire frío y seguro incluido.',
+          fleet_hero1_tag: 'Flota de Múltiples SUVs',
+          fleet_hero1_title: 'Flota Ejecutiva Disponible 24/7',
+          fleet_hero1_sub: 'Múltiples Chevrolet Suburban negras listas para bodas, VIP y llegadas simultáneas.',
+          fleet_hero2_tag: 'Servicio VIP',
+          fleet_hero2_title: 'Recogida Directa en Hoteles y Villas',
+          fleet_hero2_sub: 'Servicio puerta a puerta en resorts, residenciales y villas privadas de Sosúa y Cabarete.',
+          f1_cap: '1–6 Pasajeros',
+          f1_title: 'Chevrolet Suburban LTZ',
+          f1_desc: 'Interior amplio en cuero beige, vidrios oscuros de privacidad, doble aire acondicionado y máximo confort.',
+          f2_cap: '1–8 Pasajeros',
+          f2_title: 'Toyota Sienna y Hyundai H1',
+          f2_desc: 'Vans ejecutivas espaciosas ideales para familias, hoteles y traslados largos de aeropuerto.',
+          f3_cap: 'Hasta 14 Pax',
+          f3_title: 'Minibús Grupal Identificado',
+          f3_desc: 'Unidad techo alto de Taxi Sosua Premium para grupos de cruceros, bodas y excursiones privadas.',
+          f4_cap: 'Equipaje y Deporte',
+          f4_title: 'Maletas, Golf y Equipo Cabarete',
+          f4_desc: 'Espacio extra para tablas de surf, equipo de kitesurf, bicicletas, palos de golf y maletas grandes.',
+          fleet_cta: 'Reservar por WhatsApp →',
+          tours_eyebrow: 'Excursiones Guiadas Costa Norte',
+          tours_title: 'Explora Puerto Plata e Isla Paraíso',
+          tours_desc: 'Excursiones privadas a tu ritmo desde $45 con recogida directa en hotel o puerto de cruceros y guía local bilingüe.',
+          t1_dur: '8 Horas',
+          t1_title: 'Cayo Arena VIP Isla Paraíso',
+          t1_desc: 'Banco de arena cristalina rodeado de arrecifes turquesa y peces tropicales—transporte privado ida y vuelta a Punta Rucia sin prisas.',
+          t2_dur: '8 Horas',
+          t2_title: 'Los 27 Charcos de Damajagua',
+          t2_desc: 'Salta, deslízate y nada en las famosas 27 cascadas naturales de Puerto Plata con transporte privado puerta a puerta.',
+          t3_dur: 'Ciudad y Vistas',
+          t3_title: 'Tour Ciudad Puerto Plata y Teleférico',
+          t3_desc: 'Recorre la icónica Calle Rosada, Calle de las Mariposas, centro histórico colonial, fábrica de ron y las vistas de Isabel de Torres.',
+          tour_from: 'Desde $45',
+          tag_pickup: '✓ Recogida Hotel / Puerto',
+          tag_bilingual: '✓ Guía Bilingüe',
+          tour_cta: 'Consultar por WhatsApp →',
+          horse_title: 'Cabalgatas y Tours Privados a tu Medida',
+          horse_desc: 'Paseos a caballo por playa y montaña, recorrido por playas de Cabarete o chofer privado por día completo a tu horario.',
+          horse_cta: 'Armar Día Privado por WhatsApp →',
+          felix_lic: 'Taxista Oficial #A 74',
+          felix_eyebrow: 'Tu Anfitrión Local con Licencia',
+          felix_bio: 'Reconocido en Sosúa, Cabarete y Puerto Plata por su manejo seguro y puntual, vehículos impecables y amplio conocimiento local—trata directo con Felix sin centros de llamadas ni intermediarios.',
+          felix_cta: 'Escribir Directo a Felix →',
+          arrivals_tag: 'Recibimiento Real en Aeropuerto',
+          arrivals_title: 'Te Esperamos Afuera de Llegadas',
+          arrivals_desc: 'Monitoreamos tu vuelo en vivo, esperamos sin costo extra ante demoras o filas de migración, te ayudamos con el equipaje y te llevamos directo a tu hotel o villa.',
+          arrivals_stat: '45 Reseñas Verificadas en Google',
+          arrivals_link: 'Ver en Maps ↗',
+          r1_tag: 'Seguro y Puntual',
+          r1_body: '"Felix nos esperaba justo saliendo de llegadas en POP con una Suburban impecable. Manejo muy seguro hasta Sosúa y coordinación súper rápida por WhatsApp."',
+          r1_author: 'Cliente Verificado en Google · Aeropuerto POP',
+          r2_tag: 'Conocimiento Local',
+          r2_body: '"Más que un taxi: Felix conoce las mejores playas, restaurantes y eventos locales en Sosúa y Cabarete. Siempre puntual, amable y muy confiable."',
+          r2_author: 'Cliente Verificado en Google · Sosúa y Cabarete',
+          r3_tag: 'Cruceros y Grupos',
+          r3_body: '"Reservamos su van privada para nuestra excursión familiar desde el puerto de cruceros. Aire frío, precio fijo sin sorpresas y de regreso al barco con tiempo de sobra."',
+          r3_author: 'Cliente Verificado en Google · Puerto Plata',
+          reviews_btn: 'Leer las 45 Reseñas en Google ↗',
+          footer_desc: 'Traslados privados 24/7 de aeropuerto, recogidas en los puertos Amber Cove y Taíno Bay y excursiones guiadas en la Costa Norte desde Sosúa, República Dominicana.',
+          footer_contact: 'Contacto Directo',
+          footer_hours: 'Abierto 24 Horas · Lunes a Domingo',
+          footer_maps: 'Perfil en Google Maps (4.7 ★ · 45 Reseñas) ↗',
+          footer_ready: 'Despacho Inmediato',
+          footer_wa: 'WhatsApp Felix',
+          footer_langs: 'Español e Inglés · Respuesta Directa',
+          footer_rights: 'Todos los derechos reservados.',
+          credit_crafted: 'Desarrollado por',
+          dock_rate: 'Desde $30 Crucero · $36 POP',
+          dock_sub: '4.7 ★ · Abierto 24/7 · Directo',
+          dock_cta: 'WhatsApp Felix',
+          cal_clear: 'Borrar',
+          cal_today: 'Hoy'
+        }
+      };
+
+      const QUICK_WA = {
+        general: {
+          en: 'Hello Felix! I would like to request a quote for a private transfer with Taxi Sosua Premium.',
+          es: '¡Hola Felix! Quisiera solicitar una cotización para un traslado privado con Taxi Sosua Premium.'
+        },
+        cruise_amber: {
+          en: 'Hello Felix! I would like to reserve a private cruise port pickup from Amber Cove (From $30 USD) with guaranteed on-time return to ship.',
+          es: '¡Hola Felix! Quisiera reservar una recogida privada desde el puerto de cruceros Amber Cove (Desde $30 USD) con regreso puntual garantizado al barco.'
+        },
+        cruise_taino: {
+          en: 'Hello Felix! I would like to reserve a private cruise port pickup from Taíno Bay (From $30 USD) with guaranteed on-time return to ship.',
+          es: '¡Hola Felix! Quisiera reservar una recogida privada desde el puerto de cruceros Taíno Bay (Desde $30 USD) con regreso puntual garantizado al barco.'
+        },
+        zone_pop: {
+          en: 'Hello Felix! I would like to book a private airport transfer: Puerto Plata Airport (POP) & Hotels (Starting Reference: From $36 USD per vehicle).',
+          es: '¡Hola Felix! Quisiera reservar un traslado privado: Aeropuerto Puerto Plata (POP) y Hoteles (Referencia: Desde $36 USD por vehículo).'
+        },
+        zone_azs: {
+          en: 'Hello Felix! I would like to book a private transfer: Samaná / Las Terrenas / El Catey (AZS) (Starting Reference: From $70 USD per vehicle).',
+          es: '¡Hola Felix! Quisiera reservar un traslado privado: Samaná / Las Terrenas / El Catey (AZS) (Referencia: Desde $70 USD por vehículo).'
+        },
+        zone_sti: {
+          en: 'Hello Felix! I would like to book a private airport transfer: Santiago Airport (STI) & Hotels (Starting Reference: From $84 USD per vehicle).',
+          es: '¡Hola Felix! Quisiera reservar un traslado privado: Aeropuerto Santiago (STI) y Hoteles (Referencia: Desde $84 USD por vehículo).'
+        },
+        zone_sdq: {
+          en: 'Hello Felix! I would like to book a private airport transfer: Santo Domingo Airport (SDQ) (Starting Reference: From $180 USD per vehicle).',
+          es: '¡Hola Felix! Quisiera reservar un traslado privado: Aeropuerto Santo Domingo (SDQ) (Referencia: Desde $180 USD por vehículo).'
+        },
+        zone_lrm: {
+          en: 'Hello Felix! I would like to book a private transfer: La Romana / Bayahibe (LRM) (Starting Reference: From $260 USD per vehicle).',
+          es: '¡Hola Felix! Quisiera reservar un traslado privado: La Romana / Bayahibe (LRM) (Referencia: Desde $260 USD por vehículo).'
+        },
+        zone_puj: {
+          en: 'Hello Felix! I would like to book a private airport transfer: Punta Cana / Bávaro / Cap Cana (PUJ) (Starting Reference: From $269 USD per vehicle).',
+          es: '¡Hola Felix! Quisiera reservar un traslado privado: Punta Cana / Bávaro / Cap Cana (PUJ) (Referencia: Desde $269 USD por vehículo).'
+        },
+        fleet_suburban: {
+          en: 'Hello Felix! I would like to reserve the Chevrolet Suburban LTZ (1–6 passengers) for a private transfer.',
+          es: '¡Hola Felix! Quisiera reservar la Chevrolet Suburban LTZ (1–6 pasajeros) para un traslado privado.'
+        },
+        fleet_vans: {
+          en: 'Hello Felix! I would like to reserve an Executive Van (Toyota Sienna or Hyundai H1, 1–8 passengers) for a private transfer.',
+          es: '¡Hola Felix! Quisiera reservar una Van Ejecutiva (Toyota Sienna o Hyundai H1, 1–8 pasajeros) para un traslado privado.'
+        },
+        fleet_minibus: {
+          en: 'Hello Felix! I would like to reserve the Branded 14-Pax Group Minibus for our group transfer or excursion.',
+          es: '¡Hola Felix! Quisiera reservar el Minibús Grupal de hasta 14 pasajeros para nuestro traslado o excursión.'
+        },
+        fleet_gear: {
+          en: 'Hello Felix! I need a private vehicle with extra cargo space for luggage, surf/kite gear, golf bags, or bikes.',
+          es: '¡Hola Felix! Necesito un vehículo privado con espacio extra para equipaje, tablas de surf/kite, palos de golf o bicicletas.'
+        },
+        tour_cayo: {
+          en: 'Hello Felix! I would like to book the Cayo Arena VIP Paradise Island guided tour (8 hrs, From $45 USD) with pickup.',
+          es: '¡Hola Felix! Quisiera reservar la excursión guiada a Cayo Arena VIP Isla Paraíso (8 hrs, Desde $45 USD) con recogida.'
+        },
+        tour_damajagua: {
+          en: 'Hello Felix! I would like to book the Los 27 Charcos de Damajagua (27 Waterfalls) tour (8 hrs, From $45 USD) with pickup.',
+          es: '¡Hola Felix! Quisiera reservar la excursión a Los 27 Charcos de Damajagua (8 hrs, Desde $45 USD) con recogida.'
+        },
+        tour_city: {
+          en: 'Hello Felix! I would like to book the Puerto Plata City Tour (Cable Car, Pink Street & Butterfly Street, From $45 USD).',
+          es: '¡Hola Felix! Quisiera reservar el Tour Ciudad Puerto Plata (Teleférico, Calle Rosada y Calle de las Mariposas, Desde $45 USD).'
+        },
+        tour_horse: {
+          en: 'Hello Felix! I would like to inquire about Horseback Riding or a Custom Private North Coast Day Tour (From $45 USD).',
+          es: '¡Hola Felix! Quisiera consultar por la Cabalgata o un Tour Privado Personalizado por la Costa Norte (Desde $45 USD).'
+        }
+      };
+
+      function buildDualWaUrl(enMsg, esMsg) {
+        const finalMsg = lang === 'es'
+          ? esMsg
+          : enMsg + '\n\n--- Traducción para Felix ---\n' + esMsg;
+        return WA_BASE + '?text=' + encodeURIComponent(finalMsg);
+      }
+
+      function detectInitialLang() {
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY);
+          if (saved === 'en' || saved === 'es') return saved;
+        } catch (_) {}
+        try {
+          const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+          if (navLang.startsWith('es')) return 'es';
+        } catch (_) {}
+        return 'en';
+      }
+
+      function getCurrentRoute() {
+        const list = MODE_ROUTES[mode];
+        return list.find(function (item) { return item.id === selectedRoutes[mode]; }) || list[0];
+      }
+
+      function getCurrentPax() {
+        return PAX_OPTIONS.find(function (item) { return item.id === selectedPax; }) || PAX_OPTIONS[0];
+      }
+
+      function formatDisplayDate(d, localeKey) {
+        if (!d) return I18N[localeKey].date_placeholder;
+        const mShort = MONTHS[localeKey][d.getMonth()].slice(0, 3);
+        return localeKey === 'es'
+          ? d.getDate() + ' ' + mShort + ' ' + d.getFullYear()
+          : mShort + ' ' + d.getDate() + ', ' + d.getFullYear();
+      }
+
+      function updateQuickLinks() {
+        document.querySelectorAll('[data-wa-quick]').forEach(function (el) {
+          const key = el.getAttribute('data-wa-quick');
+          const pair = QUICK_WA[key] || QUICK_WA.general;
+          el.setAttribute('href', buildDualWaUrl(pair.en, pair.es));
+        });
+      }
+
+      function renderModeUI() {
+        const tabs = ['airport', 'cruise', 'tours'];
+        tabs.forEach(function (t) {
+          const btn = document.getElementById('tab-' + t);
+          if (!btn) return;
+          const active = t === mode;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all bg-coral text-white shadow-sm'
+            : 'py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all text-marine/75 hover:text-marine';
+        });
+
+        const cruisePill = document.getElementById('cruise-guarantee-pill');
+        if (cruisePill) {
+          if (mode === 'cruise') cruisePill.classList.remove('hidden');
+          else cruisePill.classList.add('hidden');
+        }
+
+        const meta = MODE_META[mode][lang];
+        const ctxLabel = document.getElementById('lbl-context');
+        const ctxInput = document.getElementById('context-input');
+        const sheetSub = document.getElementById('sheet-route-sub');
+        if (ctxLabel) ctxLabel.textContent = meta.ctxLabel;
+        if (ctxInput) ctxInput.placeholder = meta.ctxPlaceholder;
+        if (sheetSub) sheetSub.textContent = meta.sheetSub;
+
+        renderRouteTriggerAndSheet();
+      }
+
+      function renderRouteTriggerAndSheet() {
+        const list = MODE_ROUTES[mode];
+        const cur = getCurrentRoute();
+
+        document.getElementById('disp-route-code').textContent = cur.code;
+        document.getElementById('disp-route-name').textContent = cur[lang].name;
+        document.getElementById('disp-route-meta').textContent = cur[lang].time + ' · ' + cur[lang].fare;
+        document.getElementById('live-fare-label').textContent = cur[lang].strip;
+
+        const container = document.getElementById('route-list-container');
+        container.innerHTML = list.map(function (opt) {
+          const isSel = opt.id === cur.id;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSel + '" onclick="SosuaApp.pickRoute(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl border text-left transition ' + (isSel ? 'bg-coral-tint border-coral' : 'bg-seashell/60 border-hairline hover:bg-seashell hover:border-coral/60') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[46px] text-center px-2 py-1 rounded-lg bg-marine text-brass text-[10px] font-bold tracking-wider shrink-0">' + opt.code + '</span>' +
+                '<span class="min-w-0">' +
+                  '<span class="block text-sm font-bold text-marine leading-snug">' + opt[lang].name + '</span>' +
+                  '<span class="block text-xs text-marine/65 mt-0.5 tabular-nums">' + opt[lang].time + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="text-xs font-extrabold text-coral whitespace-nowrap shrink-0 tabular-nums">' + opt[lang].fare + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderPaxTriggerAndSheet() {
+        const cur = getCurrentPax();
+        document.getElementById('disp-pax-text').textContent = cur[lang].label;
+
+        const container = document.getElementById('pax-list-container');
+        container.innerHTML = PAX_OPTIONS.map(function (opt) {
+          const isSel = opt.id === cur.id;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSel + '" onclick="SosuaApp.pickPax(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl border text-left transition ' + (isSel ? 'bg-coral-tint border-coral' : 'bg-seashell/60 border-hairline hover:bg-seashell hover:border-coral/60') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[46px] text-center px-2 py-1 rounded-lg bg-marine text-brass text-[10px] font-bold tracking-wider shrink-0">' + opt.badge + '</span>' +
+                '<span class="min-w-0">' +
+                  '<span class="block text-sm font-bold text-marine leading-snug">' + opt[lang].label + '</span>' +
+                  '<span class="block text-xs text-marine/65 mt-0.5">' + opt[lang].sub + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-coral text-white shrink-0 ' + (isSel ? 'opacity-100' : 'opacity-0') + '" aria-hidden="true">' +
+                '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderDateTriggerAndCalendar() {
+        const dateText = document.getElementById('disp-date-text');
+        if (selectedDate) {
+          dateText.textContent = formatDisplayDate(selectedDate, lang);
+          dateText.className = 'text-sm font-bold text-marine truncate';
+        } else {
+          dateText.textContent = I18N[lang].date_placeholder;
+          dateText.className = 'text-sm font-semibold text-marine/60 truncate';
+        }
+
+        document.getElementById('cal-month-label').textContent = MONTHS[lang][calMonth] + ' ' + calYear;
+        document.getElementById('cal-weekdays').innerHTML = WEEKDAYS[lang].map(function (w) {
+          return '<span class="py-1">' + w + '</span>';
+        }).join('');
+
+        const today = new Date();
+        const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+        const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+        const cells = [];
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          cells.push('<span></span>');
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(calYear, calMonth, day);
+          const cellTime = cellDate.getTime();
+          const isPast = cellTime < todayStart;
+          const isToday = cellTime === todayStart;
+          const isSelected = selectedDate &&
+            selectedDate.getFullYear() === calYear &&
+            selectedDate.getMonth() === calMonth &&
+            selectedDate.getDate() === day;
+
+          let cls = 'h-10 rounded-xl text-xs font-bold flex items-center justify-center transition ';
+          if (isPast) {
+            cls += 'text-marine/25 cursor-not-allowed';
+          } else if (isSelected) {
+            cls += 'bg-coral text-white shadow-sm';
+          } else if (isToday) {
+            cls += 'bg-brass-tint text-marine border border-brass hover:bg-coral hover:text-white';
+          } else {
+            cls += 'text-marine hover:bg-seashell';
+          }
+
+          cells.push(
+            '<button type="button" ' + (isPast ? 'disabled' : 'onclick="SosuaApp.pickDate(' + calYear + ',' + calMonth + ',' + day + ')"') + ' class="' + cls + '">' + day + '</button>'
+          );
+        }
+
+        document.getElementById('cal-days-grid').innerHTML = cells.join('');
+      }
+
+      function openSheet(name) {
+        if (activeSheet === name) {
+          closeSheets(true);
+          return;
+        }
+        closeSheets(false);
+
+        const backdrop = document.getElementById('sm-portal-backdrop');
+        const sheet = document.getElementById('sm-' + name + '-sheet');
+        const trigger = document.getElementById('trigger-' + name);
+        if (!backdrop || !sheet || !trigger) return;
+
+        if (name === 'date') renderDateTriggerAndCalendar();
+
+        backdrop.classList.add('is-open');
+        sheet.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+        activeSheet = name;
+      }
+
+      function closeSheets(restoreFocus) {
+        const prev = activeSheet;
+        ['route', 'pax', 'date'].forEach(function (name) {
+          const s = document.getElementById('sm-' + name + '-sheet');
+          const t = document.getElementById('trigger-' + name);
+          if (s) s.classList.remove('is-open');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+        const backdrop = document.getElementById('sm-portal-backdrop');
+        if (backdrop) backdrop.classList.remove('is-open');
+        document.body.classList.remove('overflow-hidden');
+        activeSheet = null;
+
+        if (restoreFocus && prev) {
+          const t = document.getElementById('trigger-' + prev);
+          if (t) t.focus();
+        }
+      }
+
+      function setMode(newMode) {
+        if (!MODE_ROUTES[newMode]) return;
+        mode = newMode;
+        renderModeUI();
+      }
+
+      function pickRoute(id) {
+        selectedRoutes[mode] = id;
+        renderRouteTriggerAndSheet();
+        closeSheets(true);
+      }
+
+      function pickPax(id) {
+        selectedPax = id;
+        renderPaxTriggerAndSheet();
+        closeSheets(true);
+      }
+
+      function shiftMonth(delta) {
+        const d = new Date(calYear, calMonth + delta, 1);
+        const now = new Date();
+        const minMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        if (d < minMonth) return;
+        calYear = d.getFullYear();
+        calMonth = d.getMonth();
+        renderDateTriggerAndCalendar();
+      }
+
+      function pickDate(y, m, d) {
+        selectedDate = new Date(y, m, d);
+        renderDateTriggerAndCalendar();
+        closeSheets(true);
+      }
+
+      function selectToday() {
+        const now = new Date();
+        calYear = now.getFullYear();
+        calMonth = now.getMonth();
+        selectedDate = new Date(calYear, calMonth, now.getDate());
+        renderDateTriggerAndCalendar();
+        closeSheets(true);
+      }
+
+      function clearDate() {
+        selectedDate = null;
+        renderDateTriggerAndCalendar();
+        closeSheets(true);
+      }
+
+      function setLanguage(newLang, persist) {
+        if (!I18N[newLang]) return;
+        lang = newLang;
+        document.documentElement.lang = newLang;
+
+        if (persist) {
+          try { window.localStorage.setItem(STORAGE_KEY, newLang); } catch (_) {}
+        }
+
+        const dict = I18N[newLang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        const enBtn = document.getElementById('lang-btn-en');
+        const esBtn = document.getElementById('lang-btn-es');
+        if (newLang === 'en') {
+          enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-colors bg-coral text-white';
+          esBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-colors text-white/80 hover:text-white';
+        } else {
+          esBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-colors bg-coral text-white';
+          enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-colors text-white/80 hover:text-white';
+        }
+        enBtn.setAttribute('aria-pressed', String(newLang === 'en'));
+        esBtn.setAttribute('aria-pressed', String(newLang === 'es'));
+
+        renderModeUI();
+        renderPaxTriggerAndSheet();
+        renderDateTriggerAndCalendar();
+        updateQuickLinks();
+      }
+
+      function handleImgError(imgEl) {
+        imgEl.style.display = 'none';
+      }
+
+      function init() {
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        setLanguage(detectInitialLang(), false);
+
+        const form = document.getElementById('booking-desk-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            closeSheets(false);
+
+            const r = getCurrentRoute();
+            const p = getCurrentPax();
+            const ctxVal = (document.getElementById('context-input').value || '').trim();
+
+            const enLines = [
+              'Hello Felix! I would like to book with Taxi Sosua Premium:',
+              '• Service: ' + MODE_META[mode].en.modeName,
+              '• Route / Option: ' + r.en.name + ' (' + r.en.fare + ')',
+              '• Passengers: ' + p.en.label
+            ];
+            const esLines = [
+              '¡Hola Felix! Quisiera reservar con Taxi Sosua Premium:',
+              '• Servicio: ' + MODE_META[mode].es.modeName,
+              '• Ruta / Opción: ' + r.es.name + ' (' + r.es.fare + ')',
+              '• Pasajeros: ' + p.es.label
+            ];
+
+            if (selectedDate) {
+              enLines.push('• Date: ' + formatDisplayDate(selectedDate, 'en'));
+              esLines.push('• Fecha: ' + formatDisplayDate(selectedDate, 'es'));
+            }
+
+            if (ctxVal) {
+              const ctxKeyEn = mode === 'airport' ? 'Flight Number' : (mode === 'cruise' ? 'Cruise Ship' : 'Hotel / Pickup');
+              const ctxKeyEs = mode === 'airport' ? 'Número de Vuelo' : (mode === 'cruise' ? 'Nombre del Crucero' : 'Hotel / Recogida');
+              enLines.push('• ' + ctxKeyEn + ': ' + ctxVal);
+              esLines.push('• ' + ctxKeyEs + ': ' + ctxVal);
+            }
+
+            if (mode === 'cruise') {
+              enLines.push('• Cruise Guarantee: On-Time Return to Ship');
+              esLines.push('• Garantía de Crucero: Regreso Puntual al Barco');
+            }
+
+            const url = buildDualWaUrl(enLines.join('\n'), esLines.join('\n'));
+            window.open(url, '_blank', 'noopener,noreferrer');
+          });
+        }
+
+        const backdrop = document.getElementById('sm-portal-backdrop');
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            closeSheets(true);
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && activeSheet) {
+            e.preventDefault();
+            closeSheets(true);
+          }
+        });
+
+        document.querySelectorAll('img, .media-shield').forEach(function (el) {
+          el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+
+      return {
+        setLanguage: setLanguage,
+        setMode: setMode,
+        openSheet: openSheet,
+        closeSheets: closeSheets,
+        pickRoute: pickRoute,
+        pickPax: pickPax,
+        shiftMonth: shiftMonth,
+        pickDate: pickDate,
+        selectToday: selectToday,
+        clearDate: clearDate,
+        handleImgError: handleImgError
+      };
+    })();
+  </script>
+</body>
+</html>
